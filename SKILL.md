@@ -267,8 +267,8 @@ Mẫu giọng được ưu tiên hơn các quy tắc phong cách trong skill nà
 
 - **Soi:** được thêm vào để thay thế, so với bản cũ, lần cập nhật này, trước đây... nay đã, cách cũ có vấn đề nên
 - **Vì sao:** Tài liệu và chú thích mã kể "lần này đã đổi gì" thay vì nói "bây giờ nó là gì". Changelog và hướng dẫn nâng cấp vốn để kể chuyện đổi phiên bản, nên không tính vào mẫu này. Lời kể "trước đây... giờ không còn..." chỉ giữ khi chính sự thay đổi là tin.
-- **Trước:** Hàm này được thêm vào để thay thế cách cũ là duyệt qua toàn bộ danh sách.
-- **Sau:** Hàm này không duyệt qua toàn bộ danh sách.
+- **Trước:** Hàm này được thêm vào để thay thế cách cũ là duyệt qua toàn bộ danh sách; giờ nó chỉ đọc những mục đã có chỉ mục.
+- **Sau:** Hàm này chỉ đọc những mục đã có chỉ mục.
 
 ### 32. Kể quá trình suy nghĩ và tự biện hộ
 
@@ -404,7 +404,7 @@ Tự soát bản sửa theo danh sách sau:
 - **Đừng cố tình gõ sai chính tả, chèn ký tự ẩn hay tráo ký tự giống nhau để lừa máy dò,** và đừng hứa bài sẽ qua được GPTZero hay Turnitin. Cố tình viết lỗi còn khó coi hơn văn AI.
 - **Đừng đổi từ đồng nghĩa để né lặp,** vì chính việc đổi tên liên tục là một dấu hiệu (mẫu 14).
 - **Gỡ khuôn xong, đừng để sót tật.** Sau khi bỏ "thứ nhất, thứ hai, thứ ba", hãy kiểm xem bản sửa còn dày châm ngôn (mẫu 29) hay đối lập giả (mẫu 11) không.
-- **Cắt gọn nhưng đừng thành câu cụt.** Mỗi câu sau khi cắt vẫn phải đủ chủ ngữ, vị ngữ và những hư từ cần thiết (mẫu 23).
+- **Cắt gọn nhưng đừng thành câu cụt.** Mỗi câu sau khi cắt vẫn phải trọn nghĩa và giữ những hư từ cần thiết (mẫu 23). Câu vắng chủ ngữ mà tiếng Việt cho phép, như lời dặn hay câu mà ngữ cảnh đã rõ ai làm, thì để nguyên, đừng chèn thêm đại từ.
 - **Đừng làm yếu hay làm mạnh mức chắc chắn.** "Vẫn phải hỏi" mà thành "sau đó hỏi" là mất một mệnh đề; "có thể" mà thành "chắc chắn" là thêm dữ kiện.
 - **Đoạn căng thẳng hay đoạn hành động vốn nên dùng câu ngắn,** đừng nhồi câu dài vào chỉ để đổi nhịp.
 - **Đổi khuôn giữa các bài.** Nếu sửa nhiều bài của cùng một kênh, đừng để bài nào cũng mở bằng "Giả sử..." hay cũng kết bằng một khuôn câu hỏi giống nhau.

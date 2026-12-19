@@ -158,9 +158,9 @@ Quy ước: các mệnh đề của bản trước được đánh số (1), (2)
 - Bỏ: chỉ bỏ nhãn "Điều kiện:" và viết thành câu có chủ ngữ.
 
 **Mẫu 31. Viết theo thay đổi**
-- Trước: (1) Hàm này được thêm vào sau. (2) Hàm này thay cho cách cũ là duyệt qua toàn bộ danh sách.
-- Sau: giữ ý của (2) ở thì hiện tại: hàm không duyệt qua toàn bộ danh sách.
-- Bỏ: (1) là lịch sử thay đổi, thuộc về changelog. Bản sau không nói hàm làm gì hay làm bằng cách nào, vì bản gốc không nói.
+- Trước: (1) Hàm này được thêm vào sau. (2) Hàm này thay cho cách cũ là duyệt qua toàn bộ danh sách. (3) Hiện giờ hàm chỉ đọc những mục đã có chỉ mục.
+- Sau: giữ (3) nguyên ý, ở thì hiện tại.
+- Bỏ: (1) và (2) là lịch sử thay đổi, thuộc về changelog. Bản sau chỉ nói điều bản gốc đã khẳng định ở (3), không tự suy ra thuật toán của hàm từ chuyện nó thay cách cũ.
 
 **Mẫu 32. Kể quá trình suy nghĩ** (câu thật)
 - Trước: (1) Máy ảo của người viết đã chạy liền hơn 4 ngày. (2) Người viết đo được kết quả sau đây. (3) Mỗi máy ảo giữ khoảng 8 GB RAM.
