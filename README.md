@@ -8,8 +8,8 @@ Toàn bộ skill nằm trong một tệp Markdown (`SKILL.md`), nên chạy đư
 
 Quyết định cho từng mẫu được ghi trong [docs/ghi-chu-chuyen-doi.md](docs/ghi-chu-chuyen-doi.md). Tóm tắt như sau:
 
-- **Giữ 35 mẫu** và viết lại bằng ví dụ tiếng Việt. Không có ví dụ nào được dịch từ tiếng Trung. Chín ví dụ là câu thật trích từ bài đã đăng (Facebook cá nhân, Substack ThuongTin.Com, kênh video Thân Tâm Tuệ), còn lại được viết mới.
-- **Bỏ 1 mẫu**: mẫu 31 về chữ toàn độ rộng và bán độ rộng, vì chữ Quốc ngữ là chữ Latinh nên không có lỗi này.
+- **Giữ 35 mẫu** và viết lại bằng ví dụ tiếng Việt. Không có ví dụ nào được dịch máy từ tiếng Trung. Chín ví dụ là câu thật trích từ bài đã đăng (Facebook cá nhân, Substack ThuongTin.Com, kênh video Thân Tâm Tuệ). Các ví dụ còn lại được viết lại bằng tiếng Việt từ ý của ví dụ bản tiếng Trung hoặc của danh mục 77 mẫu, có đổi bối cảnh.
+- **Bỏ 1 mẫu**: mẫu 31 của bản tiếng Trung về chữ toàn độ rộng và bán độ rộng, vì chữ Quốc ngữ là chữ Latinh nên không có lỗi này.
 - **Thêm 9 mẫu riêng của tiếng Việt**: chữ đệm dịch "một, các, của bạn" (mẫu 20), cụm dịch từng chữ từ tiếng Anh (21), cặp từ đôi chất đống (22), câu cụt vì cắt chữ (23), trượt ngôi "bạn" (24), kể quá trình suy nghĩ (32), câu hỏi tu từ tự trả lời (33), giải nghĩa chen ngang (34), và dấu câu, chính tả theo thói tiếng Anh (39).
 - **Đảo luật gạch ngang dài.** Tiếng Trung coi gạch ngang là dấu câu chuẩn nên chỉ chặn khi lạm dụng. Tiếng Việt hiếm khi dùng gạch ngang dài trong văn xuôi, nên bản này không dùng nó trong văn xuôi, kể cả khi mẫu giọng của người dùng có dùng (mẫu 35).
 - **Đổi trọng tâm hai mẫu.** Văn dịch kiểu Âu của tiếng Trung xoay quanh chữ "被"; ở tiếng Việt, nó là "được, bị... bởi", "Điều này" và chuỗi "của" (mẫu 16). Giọng sách vở của tiếng Trung là thiếu khẩu ngữ; ở tiếng Việt, nó là lớp Hán-Việt nặng đặt sai chỗ (mẫu 19).
@@ -107,8 +107,8 @@ Giờ sửa đoạn này theo giọng đó:
 |---|------|------|------|
 | 9 | **Từ vựng AI và ẩn dụ mòn** | "nâng tầm, kiến tạo, hệ sinh thái" | Nói rõ cụ thể đã làm gì |
 | 10 | **Từ nối đầu câu dày đặc** | "Bên cạnh đó... Ngoài ra... Hơn nữa..." | Nối bằng mạch nội dung |
-| 11 | **Đối lập giả** | "không chỉ là X mà còn là Y" | Nói thẳng ý chính, mỗi bài tối đa một lần |
-| 12 | **Bộ ba gượng** | "nhanh chóng, chính xác và hiệu quả" | Hai ý thật tốt hơn ba ý rỗng |
+| 11 | **Đối lập giả** | "không chỉ là X mà còn là Y" | Nói thẳng ý chính; cả bài giữ khuôn này tối đa một lần |
+| 12 | **Bộ ba gượng** | "nhanh chóng, chính xác và hiệu quả" | Bỏ bộ ba rỗng, giữ bộ ba có thật |
 | 13 | **Né "là", "có", "ở"** | "đóng vai trò là, sở hữu, tọa lạc tại" | Dùng "là", "có", "ở" |
 | 14 | **Đổi từ đồng nghĩa để né lặp** | "nhân vật chính, người hùng, nhân vật trung tâm" | Cần lặp thì cứ lặp |
 | 15 | **Phạm vi giả** | "từ sinh viên đến giám đốc" | Nêu thẳng đối tượng thật |
@@ -130,7 +130,7 @@ Giờ sửa đoạn này theo giọng đó:
 | 26 | **Tiêu đề khẩu hiệu** | "Chìa Khóa Vàng: Chiến Lược..." | Tiêu đề giản dị, viết hoa chữ đầu |
 | 27 | **Câu dẫn báo trước** | "Hãy cùng điểm qua chi tiết" | Vào thẳng nội dung |
 | 28 | **Câu chốt một dòng** | Câu đứng riêng nói lại ý đã có | Bỏ câu chốt |
-| 29 | **Châm ngôn rỗng** | "Biết thì rẻ, làm được mới đắt" | Trả về nhận định cụ thể |
+| 29 | **Châm ngôn rỗng** | "Biết thì rẻ, làm được mới đắt" | Viết thành nhận định cụ thể |
 | 30 | **Nhãn báo giọng, dấu hai chấm dọn đường** | "Nói thật nhé:", "Điều kiện:" | Viết thành câu có chủ vị |
 | 31 | **Viết theo thay đổi** | "được thêm vào để thay thế cách cũ" | Tả hiện trạng |
 | 32 | **Kể quá trình suy nghĩ** | "đo ra thế này", "tôi suy ra" | Nói điều đang đúng |
@@ -178,7 +178,7 @@ Lệnh này kiểm tra frontmatter của `SKILL.md`, khớp phiên bản giữa 
 
 - **blader/humanizer** của Siqi Chen là bản gốc tiếng Anh, theo giấy phép MIT.
 - **jiji262/humanizer-chinese** là bản tiếng Trung mà kho này fork, theo giấy phép MIT.
-- Cách phân loại mẫu tiếng Việt được đối chiếu với danh mục 77 mẫu hợp nhất từ bốn skill MIT: [anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi), [andyluu98/vn-humanize](https://github.com/andyluu98/vn-humanize), [finolabs/vietnamizer](https://github.com/finolabs/vietnamizer) và [elderblack/humanizer-vietnam](https://github.com/elderblack/humanizer-vietnam). Câu ví dụ trong kho này được viết mới, không chép từ các kho đó.
+- Cách phân loại mẫu tiếng Việt được đối chiếu với danh mục 77 mẫu hợp nhất từ bốn skill MIT: [anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi), [andyluu98/vn-humanize](https://github.com/andyluu98/vn-humanize), [finolabs/vietnamizer](https://github.com/finolabs/vietnamizer) và [elderblack/humanizer-vietnam](https://github.com/elderblack/humanizer-vietnam). Một số câu ví dụ trong kho này mượn ý của ví dụ trong danh mục đó rồi viết lại với bối cảnh khác.
 - Ví dụ thật được trích ngắn từ bài đã đăng công khai trên Facebook cá nhân, Substack ThuongTin.Com và kênh video Thân Tâm Tuệ.
 
 ## Lịch sử phiên bản

@@ -10,7 +10,7 @@ Hướng dẫn cho các agent lập trình (Claude Code, Codex, Warp và các ag
 
 - `SKILL.md` là chính skill, viết bằng tiếng Việt. Tệp gồm frontmatter YAML dùng được ở nhiều nơi (`name`, `description`, `license`, `metadata.version`), sau đó là danh sách mẫu đánh số kèm ví dụ trước và sau. **Đây là nguồn chuẩn.**
 - `README.md` dành cho người đọc: cách cài, cách dùng, chỗ khác với bản tiếng Trung, bảng tóm tắt các mẫu và lịch sử phiên bản.
-- `docs/ghi-chu-chuyen-doi.md` ghi quyết định cho từng mẫu trong 36 mẫu tiếng Trung (giữ, bỏ hay thêm mẫu mới) và nguồn đã đối chiếu.
+- `docs/ghi-chu-chuyen-doi.md` ghi quyết định giữ hay bỏ cho từng mẫu trong 36 mẫu tiếng Trung, danh sách 9 mẫu tiếng Việt mới và nguồn đã đối chiếu.
 - `docs/menh-de-vi-du.md` ghi danh sách mệnh đề trước và sau của từng ví dụ trong `SKILL.md`.
 - `.claude-plugin/plugin.json` là manifest plugin Claude Code, không bắt buộc.
 - `.claude-plugin/marketplace.json` khai báo marketplace một kho, để lệnh `/plugin marketplace add ethan88dev/humanizer-vn` chạy được.
@@ -34,4 +34,4 @@ Hướng dẫn cho các agent lập trình (Claude Code, Codex, Warp và các ag
 - Văn xuôi trong `SKILL.md`, README và `docs/` phải là câu tiếng Việt đủ chủ ngữ và vị ngữ, đọc thành tiếng nghe như người Việt viết. Chỉ dòng "Soi" (danh sách từ cần soi) và dòng "Trước" (ví dụ cố ý chứa lỗi) được phép chứa mẫu văn AI.
 - Bản tiếng Việt cố ý khác bản tiếng Trung ở một số chỗ, nên đừng chép ngược luật từ bản tiếng Trung hay bản tiếng Anh sang một cách máy móc. Những chỗ khác có chủ đích: không dùng gạch ngang dài trong văn xuôi (mẫu 35); mẫu chữ toàn độ rộng và bán độ rộng bị bỏ và được thay bằng mẫu dấu câu, chính tả theo thói tiếng Anh (mẫu 39); câu không chủ ngữ là tiếng Việt chuẩn, đừng sửa nó như lỗi bị động (mẫu 16).
 - Luật không bịa (quy tắc 3) cấm hẳn việc bịa trải nghiệm ngôi thứ nhất, và quy tắc giữ đủ mệnh đề (quy tắc 2) cấm làm mất hay làm yếu mệnh đề khi sửa. Đây là hai kiểu hỏng hay gặp nhất khi gỡ văn AI tiếng Việt, nên hãy giữ chữ của hai quy tắc này ở mức mạnh.
-- **Nguồn của danh sách từ:** các dòng "Soi" là tập con chọn lọc, cố ý không đầy đủ, được đối chiếu với danh mục 77 mẫu tiếng Việt hợp nhất từ bốn kho MIT (viet-nhu-nguoi, vn-humanize, vietnamizer, humanizer-vietnam) và với danh sách từ sáo của đội biên tập. Kho này không có công cụ chạy nên không chứa tệp từ điển JSON nào, và cũng không nên thêm. Khi thêm từ mới, hãy ghi nguồn của nó vào `docs/ghi-chu-chuyen-doi.md`.
+- **Nguồn của danh sách từ:** các dòng "Soi" là tập con chọn lọc, cố ý không đầy đủ, được đối chiếu với danh mục 77 mẫu tiếng Việt hợp nhất từ bốn kho MIT (viet-nhu-nguoi, vn-humanize, vietnamizer, humanizer-vietnam) và với danh sách từ sáo của đội biên tập. Kho này không có công cụ quét văn bản nên không chứa tệp từ điển JSON nào, và cũng không nên thêm. Khi thêm từ mới, hãy ghi nguồn của nó vào `docs/ghi-chu-chuyen-doi.md`.
