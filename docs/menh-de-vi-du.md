@@ -116,9 +116,9 @@ Quy ước: các mệnh đề của bản trước được đánh số (1), (2)
 - Bỏ: chỉ bỏ chữ thứ hai trùng nghĩa trong mỗi cặp ("lịch sự", "phong phú", "tận tình").
 
 **Mẫu 23. Câu cụt vì cắt chữ**
-- Trước: (1) Thợ đã kiểm hai lần. (2) Thợ vẫn chưa sửa được máy giặt. (3) Thợ chưa tìm ra chỗ rò nước. (4) Đơn hàng chưa có mã vận đơn. (5) Vì vậy kho giao trễ hai ngày. (6) Thủ tục đổi trả còn rườm rà. (7) Vì vậy khách mua lần đầu bỡ ngỡ.
-- Sau: giữ đủ (1) đến (7). Bản sau chỉ thêm các chữ còn thiếu: "được", "ra", "nên", "rà", "ngỡ".
-- Ghi chú: ở bản trước, (2) và (3) đọc thành "không chịu sửa, không chịu tìm"; bản sau trả lại đúng nghĩa "đã làm mà chưa xong".
+- Trước: (1) Thợ đã dò khắp đường ống máy giặt hai lần. (2) Thợ vẫn chưa tìm ra chỗ rò nước. (3) Đơn hàng chưa có mã vận đơn. (4) Vì vậy kho giao trễ hai ngày. (5) Thủ tục đổi trả còn rườm rà. (6) Vì vậy khách mua lần đầu bỡ ngỡ.
+- Sau: giữ đủ (1) đến (6). Bản sau chỉ thêm các chữ còn thiếu: "ra", "nên", "rà", "ngỡ".
+- Ghi chú: chữ "ra" được thêm vì (1) cho thấy thợ đã tìm; nếu câu gốc không có (1) thì không đủ căn cứ để thêm, và người sửa phải giữ nguyên chữ rồi hỏi lại người viết.
 
 **Mẫu 24. Trượt ngôi "bạn"**
 - Trước: (1) Tuần trước người viết mất gần hai ngày mới tìm ra lỗi đồng bộ đơn hàng. (2) Không đọc log từ đầu thì không bao giờ hiểu hệ thống đang làm gì.

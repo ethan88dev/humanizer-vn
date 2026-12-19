@@ -77,10 +77,19 @@ if readme_numbers != set(range(1, PATTERN_COUNT + 1)):
     raise SystemExit(f"README pattern table must contain patterns 1-{PATTERN_COUNT}")
 
 # Conversion notes: one decision per Chinese pattern.
-conversion_rows = re.findall(r"(?m)^\| ([0-9]+) \| [^|]+ \| ([^|]+) \|", CONVERSION)
-source_numbers = [int(number) for number, _ in conversion_rows if int(number) <= SOURCE_PATTERN_COUNT]
-if sorted(set(source_numbers)) != list(range(1, SOURCE_PATTERN_COUNT + 1)):
-    raise SystemExit(f"Conversion table must cover source patterns 1-{SOURCE_PATTERN_COUNT}")
+# Only read the Chinese conversion table, so rows of the new-pattern table cannot fill gaps.
+conversion_table = re.search(
+    r"(?ms)^## Bảng chuyển đổi 36 mẫu tiếng Trung\n(.*?)(?=^## |\Z)", CONVERSION
+)
+if not conversion_table:
+    raise SystemExit("docs/ghi-chu-chuyen-doi.md is missing the Chinese conversion table")
+conversion_rows = re.findall(r"(?m)^\| ([0-9]+) \| [^|]+ \| ([^|]+) \|", conversion_table.group(1))
+source_numbers = [int(number) for number, _ in conversion_rows]
+if source_numbers != list(range(1, SOURCE_PATTERN_COUNT + 1)):
+    raise SystemExit(f"Conversion table must list source patterns 1-{SOURCE_PATTERN_COUNT} exactly once, in order")
+for number, decision in conversion_rows:
+    if decision.split(",")[0].strip().strip("*") not in ("Giữ", "Bỏ"):
+        raise SystemExit(f"Conversion row {number} needs a decision of Giữ or Bỏ")
 
 # Clause lists: one entry per example in SKILL.md.
 clause_numbers = [int(number) for number in re.findall(r"(?m)^\*\*Mẫu ([0-9]+)\. ", CLAUSES)]

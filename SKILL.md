@@ -208,9 +208,9 @@ Mẫu giọng được ưu tiên hơn các quy tắc phong cách trong skill nà
 ### 23. Câu cụt vì cắt chữ
 
 - **Soi:** động từ thiếu bổ ngữ kết quả ("không giải quyết vấn đề" thay vì "không giải quyết được vấn đề"), vế "Vì..." thiếu "nên", vế "Nếu..." thiếu "thì" trong câu dài, câu định nghĩa thiếu "là", từ ghép bị cắt còn một tiếng ("rà", "rườm", "bỡ"), cụm danh từ bị cắt gọn kiểu dịch máy ("giữ giỏ" thay vì "giữ giỏ hàng")
-- **Vì sao:** Khi bị ép viết ngắn, mô hình cắt luôn cả những chữ mà câu tiếng Việt cần để trọn nghĩa. Câu đọc lên bị hẫng, có khi còn đổi nghĩa: "không tìm chỗ rò" là không chịu tìm, còn "không tìm ra chỗ rò" là đã tìm mà chưa thấy. Lỗi này cũng hay sinh ra khi sửa văn AI quá tay, nên phải soát cả bản sửa.
-- **Trước:** Thợ đã kiểm hai lần mà vẫn không sửa máy giặt, cũng không tìm chỗ rò nước. Vì đơn hàng chưa có mã vận đơn, kho giao trễ hai ngày. Thủ tục đổi trả còn rườm khiến khách mua lần đầu bỡ.
-- **Sau:** Thợ đã kiểm hai lần mà vẫn không sửa được máy giặt, cũng không tìm ra chỗ rò nước. Vì đơn hàng chưa có mã vận đơn nên kho giao trễ hai ngày. Thủ tục đổi trả còn rườm rà khiến khách mua lần đầu bỡ ngỡ.
+- **Vì sao:** Khi bị ép viết ngắn, mô hình cắt luôn cả những chữ mà câu tiếng Việt cần để trọn nghĩa. Câu đọc lên bị hẫng, có khi còn đổi nghĩa: "không tìm chỗ rò" là không chịu tìm, còn "không tìm ra chỗ rò" là đã tìm mà chưa thấy. Vì hai cách viết khác nghĩa, chỉ thêm "được" hay "ra" khi câu gốc cho thấy việc đã được làm; nếu câu gốc không nói rõ thì giữ nguyên chữ và hỏi lại người viết. Lỗi này cũng hay sinh ra khi sửa văn AI quá tay, nên phải soát cả bản sửa.
+- **Trước:** Thợ đã dò khắp đường ống máy giặt hai lần mà vẫn không tìm chỗ rò nước. Vì đơn hàng chưa có mã vận đơn, kho giao trễ hai ngày. Thủ tục đổi trả còn rườm khiến khách mua lần đầu bỡ.
+- **Sau:** Thợ đã dò khắp đường ống máy giặt hai lần mà vẫn không tìm ra chỗ rò nước. Vì đơn hàng chưa có mã vận đơn nên kho giao trễ hai ngày. Thủ tục đổi trả còn rườm rà khiến khách mua lần đầu bỡ ngỡ.
 
 ### 24. Trượt ngôi "bạn" và xưng hô lệch
 
