@@ -1,18 +1,18 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
-  "name": "humanizer-chinese",
+  "name": "humanizer-vietnamese",
   "owner": {
-    "name": "jiji262",
-    "url": "https://github.com/jiji262"
+    "name": "ethan88dev",
+    "url": "https://github.com/ethan88dev"
   },
-  "description": "The humanizer-chinese skill, installable as a Claude Code plugin.",
+  "description": "Skill humanizer-vietnamese, cài như một plugin Claude Code.",
   "plugins": [
     {
-      "name": "humanizer-chinese",
+      "name": "humanizer-vietnamese",
       "source": "./",
-      "description": "去除中文文本中的AI味,让文字读起来像真人写的。",
+      "description": "Gỡ dấu vết văn AI trong văn bản tiếng Việt để câu chữ đọc như người Việt viết.",
       "license": "MIT",
-      "keywords": ["writing", "editing", "ai-detection", "humanize", "prose", "style", "chinese", "中文", "去AI味"]
+      "keywords": ["writing", "editing", "ai-detection", "humanize", "prose", "style", "vietnamese", "tiếng Việt", "văn AI"]
     }
   ]
 }
