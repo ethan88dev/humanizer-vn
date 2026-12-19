@@ -1,179 +1,190 @@
-# Humanizer Chinese(中文去 AI 味)
+# Humanizer tiếng Việt (humanizer-vietnamese)
 
-去除中文文本中的 AI 生成痕迹,让文字读起来像真人写的。这是 [blader/humanizer](https://github.com/blader/humanizer) 的中文本土化 fork:原版 33 条英文模式(基于 Wikipedia "Signs of AI writing")经逐条迁移分析后,重组为 **36 条中文 AI 写作模式**,并补充了中文社区共识、中文 AIGC 检测研究(北京语言大学 CCL 2023、HC3 语料库)与实战词表。
+Skill này gỡ dấu vết văn AI trong văn bản tiếng Việt, để câu chữ đọc như người Việt viết mà nội dung vẫn giữ nguyên. Đây là bản Việt hóa của [jiji262/humanizer-chinese](https://github.com/jiji262/humanizer-chinese), vốn là bản tiếng Trung của [blader/humanizer](https://github.com/blader/humanizer) (dựa trên trang Wikipedia "Signs of AI writing"). Cả 36 mẫu của bản tiếng Trung đã được đối chiếu từng mẫu với tiếng Việt: 35 mẫu được giữ và viết lại bằng ví dụ tiếng Việt, 1 mẫu bị bỏ, và 9 mẫu riêng của tiếng Việt được thêm vào, thành **44 mẫu văn AI tiếng Việt**.
 
-整个 skill 是纯 Markdown(`SKILL.md`),可在任何支持 skill 式指令的 agent 环境中运行。
+Toàn bộ skill nằm trong một tệp Markdown (`SKILL.md`), nên chạy được trong bất kỳ môi trường agent nào đọc được skill dạng Markdown.
 
-## 与英文原版的差异
+## Khác gì bản tiếng Trung
 
-原版 33 条的迁移账目:**24 条一对一迁移 + 8 条两两合并为 4 条 + 1 条移除(连字符复合词,中文无此构词),另新增 8 条中文特有模式 → 36 条。**
+Quyết định cho từng mẫu được ghi trong [docs/ghi-chu-chuyen-doi.md](docs/ghi-chu-chuyen-doi.md). Tóm tắt như sau:
 
-- 24 条一对一迁移中,**6 条做了本土化改造**:
-  - em dash 零容忍 → 中文破折号是规范标点,只拦滥用与错排(§27)
-  - 英文 AI 词表(delve/tapestry)→ 中文 AI 高频词与互联网黑话(赋能/抓手/闭环,§9)
-  - -ing 伪分析 → 句尾"体现了/彰显了"升华小句(§3)
-  - 被动语态 → 欧化"被"字句与翻译腔(§16),中文无主句不误伤
-  - Title Case → 小标题过度包装与编号泛滥(§21)
-  - 套路化"挑战与展望" → 合并中文"必将/任重道远"官样变体(§7)
-- **1 条规则反转**:弯引号在英文是 AI tell,在简体中文是标点规范——改盯全角半角混用与引号体系错乱(§31)。
-- **4 组两两合并**:加粗滥用+加粗列表(§29)、填充短语+过度对冲(§18)、路标句+标题后热身(§22)、格言公式+权威口吻套话(§24)。
-- **新增 8 条中文特有模式**:宏大时代开场(§2)、讲义腔路标词(AI 连词密度为人类 3 倍,CCL 2023,§10)、万能动词公文腔(余光中,§17)、均质书面腔(§19)、模板段落与均匀节奏(§20)、引号强调癖(§28)、假互动与引流(§35)、骑墙不表态(§36)。
-- 直迁模式中的"不是X而是Y"二分句式(§11)与排比对仗(§12,AI 对偶句密度约为人类 6 倍,虎嗅实测)按中文社区实测大幅扩充了词表与判据。
-- **新增「模型指纹速查」**:DeepSeek R1 / GPT 系 / Claude / 文心 / Kimi / 豆包 / 通义各自的 AI 味重心。
-- **新增「防过度纠偏」**:编造第一人称经历、统一假口语腔、故意加错别字等"装人味"翻车模式——装人味是新的 AI 味。
+- **Giữ 35 mẫu** và viết lại bằng ví dụ tiếng Việt. Không có ví dụ nào được dịch máy từ tiếng Trung. Chín ví dụ là câu thật trích từ bài đã đăng (Facebook cá nhân, Substack ThuongTin.Com, kênh video Thân Tâm Tuệ). Các ví dụ còn lại được viết lại bằng tiếng Việt từ ý của ví dụ bản tiếng Trung hoặc của danh mục 77 mẫu, có đổi bối cảnh.
+- **Bỏ 1 mẫu**: mẫu 31 của bản tiếng Trung về chữ toàn độ rộng và bán độ rộng, vì chữ Quốc ngữ là chữ Latinh nên không có lỗi này.
+- **Thêm 9 mẫu riêng của tiếng Việt**: chữ đệm dịch "một, các, của bạn" (mẫu 20), cụm dịch từng chữ từ tiếng Anh (21), cặp từ đôi chất đống (22), câu cụt vì cắt chữ (23), trượt ngôi "bạn" (24), kể quá trình suy nghĩ (32), câu hỏi tu từ tự trả lời (33), giải nghĩa chen ngang (34), và dấu câu, chính tả theo thói tiếng Anh (39).
+- **Đảo luật gạch ngang dài.** Tiếng Trung coi gạch ngang là dấu câu chuẩn nên chỉ chặn khi lạm dụng. Tiếng Việt hiếm khi dùng gạch ngang dài trong văn xuôi, nên bản này không dùng nó trong văn xuôi, kể cả khi mẫu giọng của người dùng có dùng (mẫu 35).
+- **Đổi trọng tâm hai mẫu.** Văn dịch kiểu Âu của tiếng Trung xoay quanh chữ "被"; ở tiếng Việt, nó là "được, bị... bởi", "Điều này" và chuỗi "của" (mẫu 16). Giọng sách vở của tiếng Trung là thiếu khẩu ngữ; ở tiếng Việt, nó là lớp Hán-Việt nặng đặt sai chỗ (mẫu 19).
+- **Thêm quy tắc giữ đủ mệnh đề.** Trước khi sửa, người biên tập liệt kê mọi mệnh đề của đoạn, rồi so lại sau khi sửa. Danh sách mệnh đề của cả 44 ví dụ nằm trong [docs/menh-de-vi-du.md](docs/menh-de-vi-du.md).
+- **Bỏ mục đặc điểm văn AI theo từng mô hình** và các số liệu đo trên tiếng Trung, vì chưa có dữ liệu tiếng Việt để kiểm chứng.
+- **Sửa các ví dụ có dữ kiện tự thêm.** Một số ví dụ "sau" của bản tiếng Trung có con số hay lý do mà ví dụ "trước" không có. Bản tiếng Việt không làm vậy, cho đúng luật không bịa của chính skill.
 
-## 安装
+## Cài đặt
 
 ### Skills CLI
 
 ```bash
-npx skills add jiji262/humanizer-chinese --global
+npx skills add ethan88dev/humanizer-vn --global
 ```
 
-更新:
+Cập nhật:
 
 ```bash
-npx skills update humanizer-chinese --global
+npx skills update humanizer-vietnamese --global
 ```
 
-安装到所有已配置的 agent:
+Cài cho mọi agent đã cấu hình:
 
 ```bash
-npx skills add jiji262/humanizer-chinese --global --agent '*'
+npx skills add ethan88dev/humanizer-vn --global --agent '*'
 ```
 
-### Claude Code 插件
+### Plugin Claude Code
 
 ```
-/plugin marketplace add jiji262/humanizer-chinese
-/plugin install humanizer-chinese@humanizer-chinese
+/plugin marketplace add ethan88dev/humanizer-vn
+/plugin install humanizer-vietnamese@humanizer-vietnamese
 ```
 
-之后通过 `/humanizer-chinese:humanizer-chinese` 调用。
+Sau đó gọi skill bằng `/humanizer-vietnamese:humanizer-vietnamese`.
 
-### 手动安装
+### Cài tay
 
-运行时产物只有 `SKILL.md`,放进你的 harness 期望的 skill 目录即可:
+Khi chạy, skill chỉ cần tệp `SKILL.md`. Hãy đặt tệp này vào thư mục skill mà môi trường agent của bạn đọc:
 
 ```bash
-git clone https://github.com/jiji262/humanizer-chinese.git /path/to/your/skills/humanizer-chinese
+git clone https://github.com/ethan88dev/humanizer-vn.git /duong-dan/toi/skills/humanizer-vietnamese
 ```
 
-## 用法
+## Cách dùng
 
 ```
-/humanizer-chinese
+/humanizer-vietnamese
 
-[粘贴你的文本]
+[dán văn bản cần sửa]
 ```
 
 ```
-帮我把这段文字去掉AI味:[你的文本]
+Sửa giúp tôi đoạn này cho bớt giọng AI: [văn bản]
 ```
 
-指向文件,原地改写:
+Chỉ vào một tệp để sửa thẳng trên tệp:
 
 ```
-把 docs/发布文案.md 的AI味去掉
+Gỡ giọng AI trong docs/thong-bao-ra-mat.md
 ```
 
-### 语气样本校准
+### Bám giọng mẫu
 
-提供你自己的写作样本,skill 会分析你的句长、用词、标点习惯并模仿,而不是输出千篇一律的"干净稿":
+Bạn có thể đưa bài tự viết làm mẫu. Skill sẽ phân tích độ dài câu, cách dùng từ, cách xưng hô và thói quen dấu câu của bạn rồi bắt chước, thay vì trả về một bản sạch sẽ nhưng giống mọi bản khác:
 
 ```
-/humanizer-chinese
+/humanizer-vietnamese
 
-这是我自己的写作样本,用于语气匹配:
-[贴 2-3 段你自己写的文字]
+Đây là mấy đoạn tôi tự viết, dùng để bắt giọng:
+[dán 2-3 đoạn của bạn]
 
-现在humanize这段文本:
-[贴要处理的AI文本]
+Giờ sửa đoạn này theo giọng đó:
+[dán văn bản AI]
 ```
 
-## 36 条模式(含改前/改后示例)
+## 44 mẫu (kèm ví dụ trước và sau)
 
-### 一、内容模式
+### Một. Mẫu nội dung
 
-| # | 模式 | 改前 | 改后 |
+| # | Mẫu | Trước | Sau |
 |---|------|------|------|
-| 1 | **意义拔高与宏大叙事** | "标志着重要里程碑,奠定坚实基础" | 直接陈述事实 |
-| 2 | **宏大时代开场** | "随着人工智能的不断发展…" | 从具体事实或场景切入 |
-| 3 | **句尾升华小句** | ",体现了…彰显了…" | 删掉升华从句 |
-| 4 | **宣传腔与导游词** | "坐落于…的璀璨明珠" | "是…的一座城镇" |
-| 5 | **模糊归因** | "有专家指出""研究表明(无出处)" | 给具体出处,或删 |
-| 6 | **知名度堆砌** | "被多家权威媒体报道,粉丝超50万" | 留一条有语境的具体引用 |
-| 7 | **套路化"挑战与展望"** | "尽管面临挑战…必将蓬勃前行" | 只留有依据的具体问题 |
-| 8 | **万能升华结尾** | "未来可期,让我们拭目以待" | 停在最后一个具体事实 |
+| 1 | **Thổi phồng ý nghĩa** | "đánh dấu bước ngoặt, đặt nền móng vững chắc" | Kể thẳng sự việc |
+| 2 | **Mở bài "trong thời đại"** | "Trong thời đại công nghệ 4.0..." | Mở bằng sự việc hay con số cụ thể |
+| 3 | **Đuôi bình luận tô vẽ** | ", qua đó thể hiện sâu sắc..." | Bỏ vế tự gán ý nghĩa |
+| 4 | **Giọng quảng cáo và tụng ca** | "nằm ẩn mình giữa núi đồi hữu tình" | "nằm giữa vùng đồi núi" |
+| 5 | **Nguồn mơ hồ** | "vẫn còn người bàn khác" | Ghi tên nguồn, hoặc bỏ câu |
+| 6 | **Khoe danh tiếng** | "cùng nhiều cơ quan báo chí uy tín" | Giữ tên và số, bỏ lời tâng |
+| 7 | **Khuôn "thách thức và triển vọng"** | "Dù còn nhiều thách thức... chắc chắn sẽ" | Chỉ giữ vấn đề có thật |
+| 8 | **Kết bài rút bài học** | "Trước khi tin một con số, hãy kiểm lại..." | Dừng ở sự việc cụ thể cuối cùng |
 
-### 二、语言模式
+### Hai. Mẫu từ ngữ và câu
 
-| # | 模式 | 改前 | 改后 |
+| # | Mẫu | Trước | Sau |
 |---|------|------|------|
-| 9 | **AI 高频词与互联网黑话** | "赋能/抓手/闭环/底层逻辑" | 说清到底做了什么 |
-| 10 | **讲义腔路标词** | "首先…其次…最后…综上所述" | 靠内容自然承接 |
-| 11 | **二分否定强调** | "不是X,而是Y;不仅是X,更是Y" | 直接说结论,一篇最多一次 |
-| 12 | **排比对仗堆砌** | 三连排比、工整对偶 | 两项优于三项 |
-| 13 | **系动词回避** | "作为…坐拥…扮演着…角色" | 用朴素的"是/有" |
-| 14 | **同义词轮换** | "主人公/主角/核心人物"轮换 | 该重复就重复 |
-| 15 | **伪跨度与伪穷举** | "从X到Y""包括A、B、C等" | 直接点名主题 |
-| 16 | **欧化翻译腔** | "将被自动保存""作为一个…" | 意念被动、省代词 |
-| 17 | **万能动词公文腔** | "对…进行分析""作出调整" | "分析了""调整" |
-| 18 | **填充短语与过度对冲** | "或许可能在一定程度上" | 限定词最多留一个 |
-| 19 | **均质书面腔** | 通篇"购买/使用/如何",零语气词 | 语体合适时掺口语说法 |
+| 9 | **Từ vựng AI và ẩn dụ mòn** | "nâng tầm, kiến tạo, hệ sinh thái" | Nói rõ cụ thể đã làm gì |
+| 10 | **Từ nối đầu câu dày đặc** | "Bên cạnh đó... Ngoài ra... Hơn nữa..." | Nối bằng mạch nội dung |
+| 11 | **Đối lập giả** | "không chỉ là X mà còn là Y" | Nói thẳng ý chính; cả bài giữ khuôn này tối đa một lần |
+| 12 | **Bộ ba gượng** | "nhanh chóng, chính xác và hiệu quả" | Bỏ bộ ba rỗng, giữ bộ ba có thật |
+| 13 | **Né "là", "có", "ở"** | "đóng vai trò là, sở hữu, tọa lạc tại" | Dùng "là", "có", "ở" |
+| 14 | **Đổi từ đồng nghĩa để né lặp** | "nhân vật chính, người hùng, nhân vật trung tâm" | Cần lặp thì cứ lặp |
+| 15 | **Phạm vi giả** | "từ sinh viên đến giám đốc" | Nêu thẳng đối tượng thật |
+| 16 | **Bị động và đại từ dịch** | "được xét duyệt bởi", "điều này khiến nó" | Người làm đứng đầu câu |
+| 17 | **Động từ rỗng và danh từ hóa** | "tiến hành thực hiện việc... một cách kỹ lưỡng" | Dùng một động từ đơn giản |
+| 18 | **Rào đón chồng chất và chữ lót** | "phải cân nhắc kỹ" (không nói vì sao) | Nói ra giới hạn cụ thể |
+| 19 | **Hán-Việt nặng sai chỗ** | "tham khảo... đưa ra quyết định mua sắm" | "Trước khi mua, nhớ xem kỹ" |
+| 20 | **Chữ đệm dịch** | "mở một trình duyệt của bạn" | "mở trình duyệt" |
+| 21 | **Cụm dịch từng chữ** | "mở khóa tiềm năng", "ở cuối ngày" | Nói theo cách người Việt nói |
+| 22 | **Cặp từ đôi chất đống** | "đa dạng và phong phú" | Giữ một từ chính xác nhất |
+| 23 | **Câu cụt vì cắt chữ** | "không giải quyết vấn đề" | "không giải quyết được vấn đề" |
+| 24 | **Trượt ngôi "bạn"** | Bài "tôi" chuyển sang giảng cho "bạn" | Giữ một cách xưng hô |
 
-### 三、结构与节奏模式
+### Ba. Mẫu cấu trúc và nhịp
 
-| # | 模式 | 改前 | 改后 |
+| # | Mẫu | Trước | Sau |
 |---|------|------|------|
-| 20 | **模板段落与均匀节奏** | 每段"中心句+论据+小结"踩格子 | 详略不均,长短句交替 |
-| 21 | **小标题过度包装** | "破局之道:双轮驱动"三级编号 | 朴素标题,砍编号层级 |
-| 22 | **路标句与标题后热身** | "话不多说,以下是你需要知道的" | 直接上内容 |
-| 23 | **人造金句与断句造势** | "没有A。没有B。旧规则,就此终结。" | 正常句式,少量强调 |
-| 24 | **格言公式** | "好问题比好答案更值钱" | 还原成具体判断 |
-| 25 | **假坦诚开场钩子** | "说实话,""你没看错" | 删表演,直接说 |
-| 26 | **以变更为锚的写作** | "新增此函数是为了替代旧方案" | 描述现状,不叙述变更 |
+| 25 | **Nhịp câu đều tăm tắp** | Đoạn nào cũng câu chủ đề, lý lẽ, câu tóm | Câu dài câu ngắn xen nhau |
+| 26 | **Tiêu đề khẩu hiệu** | "Chìa Khóa Vàng: Chiến Lược..." | Tiêu đề giản dị, viết hoa chữ đầu |
+| 27 | **Câu dẫn báo trước** | "Hãy cùng điểm qua chi tiết" | Vào thẳng nội dung |
+| 28 | **Câu chốt một dòng** | Câu đứng riêng nói lại ý đã có | Bỏ câu chốt |
+| 29 | **Châm ngôn rỗng** | "Biết thì rẻ, làm được mới đắt" | Viết thành nhận định cụ thể |
+| 30 | **Nhãn báo giọng, dấu hai chấm dọn đường** | "Nói thật nhé:", "Điều kiện:" | Viết thành câu có chủ vị |
+| 31 | **Viết theo thay đổi** | "được thêm vào để thay thế cách cũ" | Tả hiện trạng |
+| 32 | **Kể quá trình suy nghĩ** | "đo ra thế này", "tôi suy ra" | Nói điều đang đúng |
+| 33 | **Câu hỏi tu từ tự trả lời** | "Vậy lãi kép là gì?" | Nói thẳng câu trả lời |
+| 34 | **Giải nghĩa chen ngang** | "Lệnh ps, một cách xem..., chỉ báo..." | Tách thành câu có chủ vị |
 
-### 四、标点与排版模式
+### Bốn. Mẫu dấu câu và trình bày
 
-| # | 模式 | 改前 | 改后 |
+| # | Mẫu | Trước | Sau |
 |---|------|------|------|
-| 27 | **破折号滥用与错排** | "X——也就是说——Y"、单字宽— | 低频、排版正确(不全禁) |
-| 28 | **引号强调癖** | 给"努力""坚持"加引号 | 只为反讽、专名、引用加 |
-| 29 | **加粗滥用与加粗列表** | "- **高效**:处理速度提升" | 改连贯散文 |
-| 30 | **emoji 装饰** | "🚀 发布阶段:✅ 下一步:" | 删掉,靠文字表达层次 |
-| 31 | **全角半角混用** | "每组50人, 差异显著." | 中文全角,一致排版 |
+| 35 | **Gạch ngang dài** | Gạch ngang dài chèn giữa câu | Dấu phẩy, dấu chấm hoặc ngoặc đơn |
+| 36 | **Ngoặc kép rào đón** | "lắng nghe", "đồng hành" trong ngoặc | Chỉ dùng cho trích dẫn, tên riêng, mỉa mai |
+| 37 | **In đậm và gạch đầu dòng gắn nhãn** | Nhãn in đậm rồi câu lặp lại nhãn | Viết thành câu liền |
+| 38 | **Emoji trang trí** | 🚀 và 💡 ở đầu mỗi dòng | Bỏ, để câu chữ tự chia ý |
+| 39 | **Dấu câu và chính tả theo tiếng Anh** | "75,000 đồng", "A, B, và C" | "75.000 đồng", "A, B và C" |
 
-### 五、沟通与残留模式
+### Năm. Mẫu rác hội thoại
 
-| # | 模式 | 改前 | 改后 |
+| # | Mẫu | Trước | Sau |
 |---|------|------|------|
-| 32 | **对话残留** | "以下是…希望对您有帮助!" | 整句删除 |
-| 33 | **知识截止与臆测填空** | "信息有限,她为人低调,很可能…" | 说清未知,不编背景 |
-| 34 | **谄媚语气** | "这是一个非常好的问题!" | 直接进入内容 |
-| 35 | **假互动与引流结尾** | "你觉得呢?点赞关注~" | 删模板互动,留具体内容 |
-| 36 | **骑墙不表态** | "各有利弊,见仁见智" | 选边给理由,或给适用条件 |
+| 40 | **Rác chatbot** | "Chắc chắn rồi! Dưới đây là..." | Xóa cả câu |
+| 41 | **Giới hạn kiến thức rồi tự đoán** | "chưa có nhiều thông tin... nhiều khả năng" | Nói rõ điều chưa biết |
+| 42 | **Giọng nịnh** | "Đây là một câu hỏi rất hay!" | Vào thẳng nội dung |
+| 43 | **Mời tương tác và hashtag** | "Còn bạn thì sao? Để lại bình luận nhé!" | Bỏ, hoặc hỏi một việc cụ thể |
+| 44 | **Ba phải** | "Mỗi cách đều có ưu và nhược điểm riêng" | Chọn một bên, hoặc nêu điều kiện |
 
-## 核心设计
+## Thiết kế cốt lõi
 
-- **无捏造规则**:改写不得加入原文没有的事实、人名、数字、日期、引语——尤其不得虚构第一人称经历。具体性必须来自原文或作者。
-- **语域与文体门**:百科/技术/公文的中立平实就是正确的人声,不注入"我觉得";人味只给需要声音的文体。
-- **聚簇判定**:单个特征不定罪(真人也用破折号和排比),多项特征密集共现才算。附中文特有假阳性清单(公文规范用语、四字成语、港台「」、文学破折号)。
-- **防过度纠偏**:统一假口语腔、故意错别字、堆口头禅是"装人味"——比 AI 味更尴尬,专设自查清单。
-- **双重审计循环**:初稿 → 三问审计("哪里还一眼AI""有没有编造""有没有过度纠偏")→ 终稿 → 朗读终审。
+- **Giữ đủ mệnh đề.** Bản sửa phải còn đủ ai làm gì, điều kiện, thời điểm, mức chắc chắn, ngoại lệ, con số và nguồn. Ít chữ hơn chưa chắc đã tốt hơn.
+- **Không bịa.** Bản sửa không được thêm dữ kiện, tên người, con số, ngày tháng, lời trích hay trải nghiệm ngôi thứ nhất mà bản gốc không có. Chi tiết cụ thể phải đến từ bản gốc hoặc từ người viết.
+- **Cổng thể loại.** Với văn bách khoa, tài liệu kỹ thuật và công văn, giọng trung tính giản dị chính là giọng người đúng, nên skill không chèn "tôi nghĩ" vào đó. Hơi người chỉ dành cho những thể loại cần giọng riêng.
+- **Nhìn cả cụm.** Một dấu hiệu lẻ không đủ để kết luận, vì người thật cũng dùng bộ ba hay từ nối. Nhiều dấu hiệu đứng cùng nhau mới đáng sửa. Skill có danh sách những trường hợp đúng tiếng Việt mà dễ bị sửa nhầm, như lời lẽ công văn, phương ngữ hay câu không chủ ngữ.
+- **Chống sửa quá tay.** Giọng khẩu ngữ giả, lỗi chính tả cố tình hay câu cụt vì cắt quá tay cũng là dấu vết văn máy. Skill có một danh sách riêng để tự soát.
+- **Vòng tự soát.** Quy trình đi qua bản nháp, bốn câu tự hỏi (còn chỗ nào lộ văn AI, có bịa gì không, có mất mệnh đề không, có sửa quá tay không), bản cuối, rồi đọc thành tiếng.
 
-## 参考
+## Kiểm tra gói
 
-- [blader/humanizer](https://github.com/blader/humanizer) — 上游项目
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) / [中文维基百科:AI 生成文的特徵](https://zh.wikipedia.org/wiki/Wikipedia:AI%E7%94%9F%E6%88%90%E6%96%87%E7%9A%84%E7%89%B9%E5%BE%B5)
-- 北京语言大学《人工智能生成语言与人类语言对比研究》(CCL 2023)
-- HC3 语料库(arXiv 2301.07597)
-- 余光中《怎样改进英式中文——论中文的常态与变态》
+```bash
+python3 scripts/validate-package.py
+```
 
-## 版本历史
+Lệnh này kiểm tra frontmatter của `SKILL.md`, khớp phiên bản giữa `SKILL.md`, README và `.claude-plugin/plugin.json`, đủ 44 mẫu được đánh số liên tục trong cả `SKILL.md` lẫn README, đủ 36 dòng trong bảng chuyển đổi, đủ 44 mục trong danh sách mệnh đề, và không có gạch ngang dài trong văn xuôi ngoài các ví dụ "trước".
 
-- **1.0.0** - 首个中文版:fork 自 blader/humanizer v2.9.1,33 条英文模式经逐条迁移分析(24 条一对一迁移、8 条合并为 4 条、1 条移除)加 8 条中文特有模式,重组为 36 条;新增语域与文体门、模型指纹速查、中文假阳性清单、防过度纠偏清单;所有例句中文化,并经独立审查确保示范例句自身不违反无捏造规则(不编第一人称经历)。
+## Ghi công
 
-## 许可
+- **blader/humanizer** của Siqi Chen là bản gốc tiếng Anh, theo giấy phép MIT.
+- **jiji262/humanizer-chinese** là bản tiếng Trung mà kho này fork, theo giấy phép MIT.
+- Cách phân loại mẫu tiếng Việt được đối chiếu với danh mục 77 mẫu hợp nhất từ bốn skill MIT: [anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi), [andyluu98/vn-humanize](https://github.com/andyluu98/vn-humanize), [finolabs/vietnamizer](https://github.com/finolabs/vietnamizer) và [elderblack/humanizer-vietnam](https://github.com/elderblack/humanizer-vietnam). Một số câu ví dụ trong kho này mượn ý của ví dụ trong danh mục đó rồi viết lại với bối cảnh khác.
+- Ví dụ thật được trích ngắn từ bài đã đăng công khai trên Facebook cá nhân, Substack ThuongTin.Com và kênh video Thân Tâm Tuệ.
 
-MIT
+## Lịch sử phiên bản
+
+- **1.0.0** - Bản tiếng Việt đầu tiên, fork từ jiji262/humanizer-chinese 1.0.0. Đối chiếu cả 36 mẫu tiếng Trung: giữ 35 mẫu, bỏ 1 mẫu (chữ toàn độ rộng và bán độ rộng), thêm 9 mẫu riêng của tiếng Việt, thành 44 mẫu. Thêm quy tắc giữ đủ mệnh đề kèm danh sách mệnh đề cho mọi ví dụ, đảo luật gạch ngang dài, bỏ mục đặc điểm theo mô hình, và sửa các ví dụ "sau" của bản tiếng Trung có dữ kiện tự thêm.
+
+## Giấy phép
+
+MIT. Xem [LICENSE](LICENSE).
