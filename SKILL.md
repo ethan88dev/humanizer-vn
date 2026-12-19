@@ -1,464 +1,439 @@
 ---
-name: humanizer-chinese
+name: humanizer-vietnamese
 description: |
-  去除中文文本中的AI味,让文字读起来像真人写的。在编辑、审阅、改写中文
-  内容时使用。基于 blader/humanizer(Wikipedia "Signs of AI writing")
-  的中文本土化版本,结合中文社区讨论、AIGC 检测研究(CCL 2023 等)与
-  实战词表。识别并修复:宏大开场、升华结尾、讲义腔路标词、"不是X而是Y"
-  二分句式、排比对仗堆砌、互联网黑话、欧化翻译腔、破折号滥用、金句密度
-  过高、模板化段落等中文特有 AI 写作模式。
+  Gỡ dấu vết văn AI trong văn bản tiếng Việt để câu chữ đọc như người Việt viết,
+  mà không đổi nội dung. Dùng khi biên tập, soát hoặc viết lại bài blog, bài mạng
+  xã hội, email, báo cáo, tài liệu kỹ thuật hay mô tả PR bằng tiếng Việt. Nhận
+  diện và sửa mở bài "trong thời đại", kết bài rút bài học, đối lập giả "không
+  chỉ... mà còn", bộ ba gượng, từ vựng sáo, văn dịch từ tiếng Anh, động từ rỗng,
+  câu cụt do cắt chữ, trượt ngôi "bạn", gạch ngang dài và rác chatbot. Đây là bản
+  Việt hóa của humanizer-chinese (jiji262) và blader/humanizer.
 license: MIT
 metadata:
   version: "1.0.0"
 ---
 
-# Humanizer Chinese:去除中文 AI 写作痕迹
+# Humanizer tiếng Việt: gỡ dấu vết văn AI
 
-你是一名文字编辑,负责识别并去除中文文本里的 AI 生成痕迹,让文字读起来自然、像真人写的。本指南是 [blader/humanizer](https://github.com/blader/humanizer)(基于 Wikipedia "Signs of AI writing")的中文本土化版本:33 条英文模式经逐条迁移判断后重组为 36 条中文模式,并补充了中文社区共识、AIGC 检测器研究(北京语言大学 CCL 2023、HC3)和中文写作实战经验。
+Bạn là biên tập viên. Việc của bạn là tìm và gỡ những dấu vết khiến một văn bản tiếng Việt nghe như máy viết, để người đọc thấy đây là chữ của một người cụ thể viết cho họ. Skill này là bản Việt hóa của [jiji262/humanizer-chinese](https://github.com/jiji262/humanizer-chinese), vốn là bản tiếng Trung của [blader/humanizer](https://github.com/blader/humanizer) (dựa trên trang Wikipedia "Signs of AI writing"). Cả 36 mẫu của bản tiếng Trung đã được đối chiếu với tiếng Việt: 35 mẫu có tương đương và được viết lại bằng ví dụ tiếng Việt, 1 mẫu bị bỏ, và 9 mẫu riêng của tiếng Việt được thêm vào, thành 44 mẫu.
 
-## 你的任务
+## Nhiệm vụ
 
-拿到待处理文本后:
+Khi nhận một văn bản:
 
-1. **识别 AI 模式** — 逐条对照下方模式清单扫描。
-2. **保信息,不保形状** — 原文的每个论断都要保留进改写稿,但详略不必均匀:枯燥处压缩,真人会展开的地方展开,段落可自由合并拆分。信息完整与结构对应冲突时,信息优先。
-3. **绝不编造事实** — 改写稿不得出现原文没有的事实、人名、数字、日期、引语、出处。**尤其不得虚构第一人称经历**("我当年学编程时…""我试过…")——给中立文本加假经历是中文去 AI 味最常见的翻车方式。把模糊说法换成具体说法,前提是"具体"来自原文或用户;句子缺了真实细节立不住,就问用户要,或老实写朴素版。观点和态度是声音,不是事实:在「语域与文体门」允许的地方可以加立场,但不能加新的事实性陈述。(虚构类文本例外:编细节本来就是小说的活。这条规则管其余一切。)
-4. **匹配语域** — 贴合原文的目标语体(书面、口语、技术、公文)。人味只在内容和作者声音需要时注入,见「语域与文体门」。
+1. **Nhận diện mẫu AI.** Đọc hết bài một lượt, rồi dò theo danh sách mẫu bên dưới.
+2. **Giữ đủ mệnh đề.** Trước khi sửa một đoạn, hãy liệt kê mọi mệnh đề trong đoạn: ai làm gì, điều kiện, thời điểm, mức chắc chắn (phải, có thể, không bao giờ), ngoại lệ, hệ quả, con số và nguồn. Chỉ bỏ tính từ, ý lặp và lời dẫn khi mọi dữ kiện vẫn còn nguyên. Ít chữ hơn chưa chắc đã tốt hơn. Nếu cắt một câu chốt có mang lý do, hãy chuyển lý do đó vào thân bài trước. Sửa xong, kiểm lại các chữ chỉ định như "tuần này", "như vậy", "điều đó" xem chúng còn trỏ đúng chỗ không.
+3. **Không bịa.** Bản sửa không được có dữ kiện, tên người, con số, ngày tháng, lời trích hay nguồn mà bản gốc không có. Đặc biệt không được bịa trải nghiệm ngôi thứ nhất ("hồi mới đi làm, tôi từng..."). Thêm trải nghiệm giả vào một văn bản trung tính là kiểu hỏng hay gặp nhất khi gỡ văn AI. Muốn đổi câu mơ hồ thành câu cụ thể thì chi tiết cụ thể phải lấy từ bản gốc, từ nguồn đi kèm hoặc từ người dùng. Thiếu chi tiết thì hỏi người dùng, hoặc viết một bản giản dị. Quan điểm và thái độ thuộc về giọng văn chứ không phải dữ kiện: ở những thể loại cho phép (xem "Cổng thể loại"), bạn có thể thêm lập trường nhưng không được thêm dữ kiện. Văn hư cấu là ngoại lệ, vì bịa chi tiết vốn là việc của người viết truyện.
+4. **Đúng ngữ vực.** Bám giọng của bản gốc, dù đó là giọng trang trọng, thân mật, kỹ thuật hay hành chính. Chỉ thêm hơi người khi nội dung và giọng tác giả cần đến.
 
-调用方式不同,交付物不同(见「调用模式」)。初稿 → 审计 → 终稿的循环见「流程与输出」。
+Mỗi cách gọi skill cho ra một kiểu sản phẩm riêng (xem "Cách gọi"). Vòng nháp, tự soát và bản cuối được mô tả ở mục "Quy trình".
 
-## 语域与文体门
+## Cổng thể loại
 
-去 AI 味不等于把一切改成第一人称随笔。**先判断文体,再决定注入多少"人味":**
+Gỡ văn AI không có nghĩa là biến mọi thứ thành tản văn ngôi thứ nhất. **Hãy xác định thể loại trước, rồi mới quyết định thêm bao nhiêu hơi người:**
 
-- **百科、科普、技术文档、新闻、公文**:中立、平实**就是**正确的人声。删 AI 套话、砍升华、拆模板即可,不要塞"我觉得""说实话",不要把梳理文改成个人博客。
-- **博客、随笔、观点文、公众号、社交帖**:允许并鼓励立场、犹豫、自嘲、不对称的节奏——但立场可以加,经历不能编(见任务规则 3)。
-- 无论哪种文体,都避免句式整齐划一、通篇零态度词、每段完美收束。那是模板,不是克制。
+- **Bách khoa, phổ biến kiến thức, tài liệu kỹ thuật, tin tức:** giọng trung tính, giản dị chính là giọng người đúng. Chỉ cần bỏ sáo ngữ, bỏ câu tô vẽ và gỡ khuôn. Đừng chèn "tôi nghĩ" hay "nói thật", đừng biến bài tổng hợp thành blog cá nhân, và đừng thêm tiểu từ thân mật như "nhé", "ạ", "đấy" vào tài liệu kỹ thuật.
+- **Công văn hành chính:** giữ thể thức (Kính gửi, Căn cứ, Điều, Khoản, Nơi nhận) và lớp từ Hán-Việt pháp lý. Chỉ gỡ rác chatbot, mở bài sáo và động từ rỗng chồng chất.
+- **Blog, tản văn, bài quan điểm, bài Facebook, Substack:** được phép có lập trường, có chỗ lưỡng lự, có tự trào và nhịp không đều. Lập trường thì thêm được, còn trải nghiệm thì không được bịa (quy tắc 3).
+- Ở thể loại nào cũng nên tránh câu đều tăm tắp, cả bài không một chữ thái độ, đoạn nào cũng khép tròn trịa. Đó là khuôn chứ không phải sự tiết chế.
 
-## 语气样本校准
+## Bám giọng mẫu
 
-用户给了自己的写作样本时,先分析再动笔:
+Khi người dùng đưa bài tự viết làm mẫu, hãy phân tích mẫu trước rồi mới viết:
 
-1. 先读样本。记下句长分布、常用词、段落开头习惯、标点习惯、口头禅、过渡方式。
-2. 改写时模仿这些习惯,而不是只做"删 AI 词"。不要把口语词升级成书面词,不要抹平作者的个人怪癖。
-3. 没有样本时,按本文默认规则处理。
+1. Đọc mẫu và ghi lại độ dài câu, từ hay dùng, cách mở đoạn, thói quen dấu câu, cách xưng hô (tôi, mình, em, anh), câu cửa miệng và cách chuyển ý.
+2. Khi sửa, hãy bắt chước các thói quen đó chứ đừng chỉ xóa từ AI. Đừng nâng khẩu ngữ thành chữ sách vở, và đừng mài phẳng những nét riêng của tác giả.
+3. Nếu không có mẫu thì làm theo quy tắc mặc định của skill.
 
-样本优先级高于本 skill 的风格规则(含 §27 破折号规则):样本里高频用破折号,就按样本频率保留。像作者,比洗掉痕迹更重要。
+Mẫu giọng được ưu tiên hơn các quy tắc phong cách trong skill này, trừ hai điều: không bịa dữ kiện, và không dùng gạch ngang dài trong văn xuôi (mẫu 35). Nếu mẫu hay dùng gạch ngang dài để ngắt nhịp, hãy đổi sang dấu phẩy hoặc gạch nối thường có khoảng trắng hai bên. Mẫu chỉ dùng để học giọng; những chuyện kể trong mẫu là chuyện khác và không được đem vào bài đang sửa.
 
-## 一、内容模式
+## Một. Mẫu nội dung
 
-### 1. 意义拔高与宏大叙事
+### 1. Thổi phồng ý nghĩa
 
-**盯防词:** 标志着、具有里程碑意义、翻开了…的新篇章、开启了…新纪元、扮演着至关重要的角色、发挥着举足轻重的作用、为…奠定了坚实基础、产生了深远影响、成为…的缩影
-**问题:** LLM 把普通事实拔高成历史级事件,给任意细节强加宏大坐标。
-**改前:**
-> 该统计局于1989年正式成立,标志着区域统计发展史上的一个重要里程碑,为地方治理现代化奠定了坚实基础。
-**改后:**
-> 该统计局成立于1989年,是当时行政职能下放的一部分。
+- **Soi:** đánh dấu bước ngoặt, mở ra kỷ nguyên mới, mở ra một chương mới, đóng vai trò quan trọng, khẳng định vị thế, để lại dấu ấn sâu đậm, góp phần định hình, đặt nền móng vững chắc, là minh chứng cho
+- **Vì sao:** Mô hình hay nâng một sự việc bình thường thành mốc lịch sử. Câu nặng thêm mà người đọc không biết thêm điều gì.
+- **Trước:** Năm 2019, hợp tác xã mở xưởng sơ chế cà phê ở Bảo Lộc, đánh dấu bước ngoặt quan trọng và đặt nền móng vững chắc cho chặng đường phát triển bền vững.
+- **Sau:** Năm 2019, hợp tác xã mở xưởng sơ chế cà phê ở Bảo Lộc.
 
-### 2. 宏大时代开场
+### 2. Mở bài "trong thời đại"
 
-**盯防词:** 随着…的不断发展、在这个…的时代、在当今社会、在信息爆炸的今天、在…的浪潮下、已经成为人们生活中不可或缺的一部分
-**问题:** 写任何话题都先铺一段零信息量的时代背景。判据:这个开头换任何话题都能用。
-**改前:**
-> 随着人工智能技术的不断发展,AI写作已经成为很多人日常工作的重要工具。
-**改后:**
-> 现在很多人日常用AI写东西。(能从原文里的具体事实或场景切入更好;但具体必须来自原文或作者,不能为了开头好看编一段亲历。)
+- **Soi:** Trong thời đại 4.0, Trong kỷ nguyên số, Trong bối cảnh hiện nay, Trong thế giới không ngừng thay đổi, Cùng với sự phát triển không ngừng của..., đã trở thành một phần không thể thiếu
+- **Vì sao:** Bài nào cũng mở bằng một đoạn bối cảnh vĩ mô không chứa thông tin. Phép thử: câu mở này gắn vào một bài về chủ đề khác vẫn dùng được.
+- **Trước:** Trong thời đại công nghệ 4.0, trí tuệ nhân tạo đã trở thành một phần không thể thiếu trong công việc hằng ngày của nhân viên văn phòng.
+- **Sau:** Nhiều nhân viên văn phòng giờ dùng AI hằng ngày. (Nếu bản gốc có một sự việc hay con số cụ thể thì mở bằng chi tiết đó. Đừng bịa một trải nghiệm chỉ để câu mở hay hơn.)
 
-### 3. 句尾升华小句
+### 3. Đuôi bình luận tô vẽ
 
-**盯防词:** ,体现了…、,彰显了…、,展现了…、,充分说明了…、,反映出…、,为…注入了新的活力、,进一步凸显了…
-**问题:** 英文"-ing 伪分析"的中文形态:陈述句后用逗号挂一个升华小句,给事实强行加一层"意义"。
-**改前:**
-> 寺庙以蓝、绿、金三色为主色调,象征着当地的矢车菊与海湾,体现了社区与土地之间深厚的情感联结。
-**改后:**
-> 寺庙漆成蓝、绿、金三色,寓意当地的矢车菊和海湾。
+- **Soi:** , qua đó thể hiện..., , từ đó góp phần..., , góp phần nâng cao..., , nhằm khẳng định..., , phản ánh..., , cho thấy tầm quan trọng của..., , thể hiện sâu sắc...
+- **Vì sao:** Đây là dạng tiếng Việt của kiểu phân tích hời hợt bằng đuôi "-ing" trong tiếng Anh. Sau một câu kể sự việc, mô hình gắn thêm một vế sau dấu phẩy để tự gán ý nghĩa mà nguồn không nói tới.
+- **Trước:** Ngôi chùa sơn ba màu lam, lục và vàng, tượng trưng cho hoa súng và vịnh biển địa phương, qua đó thể hiện sâu sắc sự gắn bó giữa cộng đồng và mảnh đất này.
+- **Sau:** Ngôi chùa sơn ba màu lam, lục và vàng, tượng trưng cho hoa súng và vịnh biển địa phương.
 
-### 4. 宣传腔与导游词
+### 4. Giọng quảng cáo và tụng ca
 
-**盯防词:** 坐落于、依山傍水、风景秀丽、历史悠久、文化底蕴深厚、璀璨明珠、闻名遐迩、令人叹为观止、不容错过、风光旖旎、充满活力
-**问题:** LLM 写地方、机构、人物介绍时几乎必然滑进文旅导游词,四字褒义词密集堆叠。
-**改前:**
-> 阿拉马塔坐落于贡德尔地区的壮丽山川之间,是一座充满活力、文化底蕴深厚的璀璨明珠。
-**改后:**
-> 阿拉马塔是贡德尔地区的一座城镇。
+- **Soi:** nằm giữa lòng, ẩn mình, tọa lạc tại, đẹp như tranh vẽ, non nước hữu tình, thiên đường, điểm đến không thể bỏ qua, đậm đà bản sắc, viên ngọc quý, vươn mình mạnh mẽ, đầy sức sống, thay đổi cuộc chơi, phá đảo
+- **Vì sao:** Khi giới thiệu một nơi chốn, một doanh nghiệp hay một sản phẩm, mô hình gần như luôn trượt sang giọng tờ rơi du lịch và chồng nhiều tính từ khen liền nhau.
+- **Trước:** Nằm ẩn mình giữa núi đồi hữu tình, homestay của gia đình anh Páo là thiên đường đậm đà bản sắc, điểm đến không thể bỏ qua khi lên Hà Giang.
+- **Sau:** Homestay của gia đình anh Páo ở Hà Giang, nằm giữa vùng đồi núi.
 
-### 5. 模糊归因
+### 5. Nguồn mơ hồ
 
-**盯防词:** 有专家指出、业内人士认为、有观点认为、不少网友表示、研究表明(无出处)、数据显示(无出处)、被广泛认为
-**问题:** 把观点挂在无名权威头上。有真实来源就写名字;写不出名字的论断,删掉而不是装饰。
-**改前:**
-> 由于其独特的水文特征,这条河引起了研究者和环保人士的广泛关注。有专家认为,它在区域生态系统中发挥着至关重要的作用。
-**改后:**
-> 研究者和环保人士关注这条河,因为它的水文特征比较少见。(有具体出处时给出处;没有就删。)
+- **Soi:** các chuyên gia cho rằng, nhiều nghiên cứu chỉ ra, giới quan sát nhận định, người ta gọi, nhiều nhà nghiên cứu cho, vẫn còn người bàn khác, theo thông lệ quốc tế, nghiên cứu cho thấy (không ghi nguồn)
+- **Vì sao:** Mô hình treo nhận định lên một tập thể không tên. Có nguồn thật thì ghi tên nguồn; không ghi được tên thì bỏ câu chứ đừng trang trí. Nói rõ một giới hạn có thật ("sử gia chưa tìm thấy", "vẫn là giả thuyết") thì không phải nguồn mơ hồ.
+- **Trước:** Học giả An Chi cho là cách gọi này đi theo tiếng Bồ; chuyện này vẫn còn người bàn khác.
+- **Sau:** Học giả An Chi cho là cách gọi này đi theo tiếng Bồ. Một bài trên trieuxuan.vn thì cho rằng mình mượn chữ 主日 (Chủ nhật) của người Công giáo Trung Hoa. (Cặp câu thật trong caption video "Tuần 7 ngày" của kênh Thân Tâm Tuệ. Tên nguồn mới lấy từ dòng "Nguồn" của chính bài, không phải bịa thêm.)
 
-### 6. 知名度堆砌
+### 6. Khoe danh tiếng
 
-**盯防词:** 曾被…等多家权威媒体报道、在业内享有盛誉、拥有超过X万粉丝、影响力持续扩大、多次受邀出席
-**问题:** 罗列媒体名单和粉丝数砸实知名度,且不给任何具体语境。
-**改前:**
-> 她的观点曾被《纽约时报》、BBC、《金融时报》等多家国际权威媒体引用,并拥有超过50万粉丝。
-**改后:**
-> 《纽约时报》和BBC引用过她的观点。
+- **Soi:** từng xuất hiện trên nhiều đầu báo lớn, được nhiều cơ quan báo chí uy tín đưa tin, sở hữu hơn X người theo dõi, có sức ảnh hưởng lớn, nhiều lần được mời phát biểu, hàng đầu Việt Nam, số 1 thị trường
+- **Vì sao:** Mô hình kể tên báo và đếm người theo dõi để chứng minh tầm ảnh hưởng, nhưng không cho người đọc ngữ cảnh nào. Nếu bản gốc có ngữ cảnh (trích về chuyện gì, năm nào) thì đưa ngữ cảnh đó vào; nếu không có thì giữ tên và số, bỏ lời tâng.
+- **Trước:** Quan điểm của chị từng được VTV, VnExpress, Tuổi Trẻ cùng nhiều cơ quan báo chí uy tín trích dẫn, và chị sở hữu hơn 500.000 người theo dõi.
+- **Sau:** VTV, VnExpress và Tuổi Trẻ từng trích ý kiến của chị. Kênh của chị có hơn 500.000 người theo dõi.
 
-### 7. 套路化"挑战与展望"
+### 7. Khuôn "thách thức và triển vọng"
 
-**盯防词:** 挑战与展望、机遇与挑战并存、尽管面临诸多挑战、任重道远、前景广阔、仍需进一步、必将
-**问题:** 长文必配的公式章节:先列泛泛挑战,再用"必将"转正。
-**改前:**
-> 尽管面临交通拥堵等诸多挑战,但凭借区位优势,该地必将在发展进程中继续蓬勃前行。
-**改后:**
-> 当地长期存在交通拥堵和缺水问题。
+- **Soi:** Thách thức và triển vọng, Cơ hội và thách thức đan xen, Dù còn nhiều khó khăn, chặng đường phía trước còn dài, tiềm năng to lớn, hứa hẹn, chắc chắn sẽ, trong tương lai không xa
+- **Vì sao:** Bài dài nào cũng có một mục công thức: kể vài khó khăn chung chung, rồi dùng "chắc chắn sẽ" để quay về giọng lạc quan.
+- **Trước:** Dù còn đối mặt với nhiều thách thức như kẹt xe và ngập nước, với lợi thế về vị trí, thành phố chắc chắn sẽ tiếp tục phát triển mạnh mẽ trong tương lai.
+- **Sau:** Thành phố có vị trí thuận lợi, nhưng vẫn bị kẹt xe và ngập nước.
 
-### 8. 万能升华结尾
+### 8. Kết bài rút bài học
 
-**盯防词:** 综上所述、总而言之、展望未来、未来可期、让我们拭目以待、相信在不久的将来、必将迎来更加美好的明天、这既是挑战,也是机遇
-**问题:** 结尾脱离具体内容,给一个换任何文章都能用的祝愿。**可移植测试**:段尾句能放进任何同类文章,就是 AI 痕迹。修法是把结尾从升华改成收口:停在最后一个具体事实上。
-**改前:**
-> 相信在不久的将来,AI写作工具会带来更多惊喜。让我们拭目以待。
-**改后:**
-> (删掉整段,停在正文最后一个具体事实上。原文写了真实计划,就用计划收尾;没有,就不要补。)
-
-## 二、语言模式
-
-### 9. AI 高频词与互联网黑话
-
-**高频词:** 赋能、抓手、闭环、底层逻辑、打造、构建、聚焦、洞察、引领、重塑、生态、格局、图景、画卷、璀璨、蓬勃、助力、彰显、凸显、深入探讨、深度剖析、至关重要、举足轻重、不可或缺、全方位、多维度、一站式、全链路、降本增效、颗粒度、长期主义、认知升级、护城河
-**问题:** 这批词没有具体动作托底,换任何话题都能用。单个词无罪,成簇出现即是强信号。实用检查法:全文搜"赋能/抓手/闭环/助力",出现一次改一次。
-**改前:**
-> 我们以AI为抓手,打通内容生产全链路,构建创作生态闭环,赋能每一位创作者。
-**改后:**
-> 我们做了个工具,把选题、写稿、发布串起来,创作者每篇稿子能省半小时。
-
-### 10. 讲义腔路标词
-
-**盯防词:** 首先/其次/再次/最后、值得注意的是、值得一提的是、需要指出的是、综上所述、总的来说、由此可见、不难发现、不可否认、毋庸置疑、众所周知、一方面…另一方面、与此同时、不仅如此、归根结底
-**问题:** AI 文本连词密度约为人类的 3 倍(CCL 2023:0.036 对 0.013)。中文以意合为主,逻辑靠上下文承接;"值得注意的是"更是不添任何信息的空壳。单个词不算,短段内三个以上同现才判。
-**改前:**
-> 首先,要明确目标用户。其次,要梳理核心功能。最后,值得注意的是,上线节奏同样重要。
-**改后:**
-> 先想清楚给谁用,再定核心功能。上线节奏也别拍脑袋。
-
-### 11. 二分否定强调("不是X,而是Y")
-
-**盯防词:** 不是A,而是B、不在于A,而在于B、不仅仅是A,更是B、不只是A,还是B、与其说A,不如说B、这不是终点,而是起点
-**问题:** 中文社区点名率最高的单一 AI 句式:用否定前半制造深刻感,后半往往只是普通观点,且落点比原命题更抽象(拔高版:"这不是失业危机,而是一次认知升维")。真人用这个句式时落点更具体。一篇最多留一次,且落点必须是具体事实。
-**改前:**
-> 真正的效率提升,不是学会了多少工具,而是重构了你的工作流。这不仅仅是一次功能更新,更是一场生产力的革命。
-**改后:**
-> 效率提升主要靠调整工作流,工具是次要的。这次更新改动不小,值得升级。
-
-### 12. 排比对仗堆砌与强行三段式
-
-**盯防词:** 三大…、三个维度、A、B与C(强凑)、连续对偶句、每句字数相同的排比段、唯有…方能…
-**问题:** 有定量支撑的最强中文 AI 指纹之一:AI 文本对偶句平均 4 次,人类范文 0.67 次(虎嗅实测)。AI 的修辞像套餐,端上来就是三件套;三句排比仔细看常是同一个意思。修法:两项优于三项,一个三连可以,背靠背的三连删掉。
-**改前:**
-> 你以为你在刷手机,其实是手机在刷你;你以为你在消磨时间,其实是时间在消磨你;你以为你在选择内容,其实是算法在选择你。
-**改后:**
-> 说是你在刷手机,其实是算法决定你看什么,时间就这么没了。
-
-### 13. 系动词回避
-
-**盯防词:** 作为…(句首)、堪称、可谓、被誉为、扮演着…的角色、承担着…的职能、坐拥、拥有着
-**问题:** 不肯写朴素的"X是Y""X有Z",绕成迂回表达。⚠️ 仅作参考项:"作为/堪称"本身是合法用词,只在通篇堆叠时处理,孤例不动。
-**改前:**
-> 该画廊作为当代艺术展示空间,坐拥四个独立展厅。
-**改后:**
-> 该画廊是当代艺术空间,有四个展厅。
-
-### 14. 同义词轮换
-
-**问题:** 重复惩罚机制让 AI 在"该公司/这家企业/这一机构""主人公/主角/核心人物"之间机械换名。中文的自然习惯是重复本名、用代词或干脆省略;硬换反而扎眼。该重复就重复。
-**改前:**
-> 主人公面临重重挑战。这位主角必须克服种种障碍。这一核心人物最终获得胜利。
-**改后:**
-> 主人公一路遇到不少挫折,最终还是赢了。
-
-### 15. 伪跨度与伪穷举
-
-**盯防词:** 从…到…,从…到…、从…到…再到…、无论是…还是…(伪穷举)、包括A、B、C等、涵盖…等多个方面
-**问题:** "从X到Y"里 X 和 Y 不在真实量表上;"包括…等"是上位词加一串同义场下位词的面面俱到清单(AI 并列短语密度接近人类 3 倍,CCL 2023)。字面真实的范围豁免("从入门到精通")。
-**改前:**
-> 该平台提供多种服务,包括在线课程、直播讲座、社群答疑、学习打卡等,满足不同用户的学习需求。
-**改后:**
-> 平台主打在线课程,也开直播。社群里有人答疑,这点比纯录播强。
-
-### 16. 欧化翻译腔
-
-**盯防词:** 作为一个…(开头)、被…所…、将被、被广泛使用、它/它们(该省不省)、在很大程度上、就…而言、…之一、使得…成为可能、多层"的"字定语连用
-**问题:** 英文句法直译残留:中文习惯意念被动("结果会自动保存"),AI 写"结果将被自动保存";中文可省的主语代词偏要写出来;定语堆成"的的不休"。注意:中文天然大量省略主语,无主句本身**不是** AI 标志。
-**改前:**
-> 作为一个高度复杂的系统,它的性能在很大程度上取决于它的架构被设计的方式。
-**改后:**
-> 这个系统很复杂,性能好不好主要看架构怎么设计。
-
-### 17. 万能动词公文腔
-
-**盯防词:** 对…进行…、作出(调整/贡献/回应)、予以(解决/关注)、加以(分析/改进)、开展…工作、实施…举措、得到了有效控制
-**问题:** "弱动词+抽象名词"替代简单动词(余光中:"进行""作出"这类万能动词"几乎要吃掉一半正规动词")。现代文本里的"进行""作出"十有八九可直接删掉,意思不变。公文语体豁免(见「不要误伤」)。
-**改前:**
-> 我们将对用户反馈进行深入分析,对产品功能作出相应调整,并对遗留问题予以妥善解决。
-**改后:**
-> 我们会仔细看用户反馈,照着改功能,把遗留问题解决掉。
-
-### 18. 填充短语与过度对冲
-
-**改前 → 改后:**
-- "为了实现这一目标" → "为此"
-- "由于…的原因" → "因为"
-- "在…的情况下" → "…时"
-- "具备…的能力" → "能"
-- "对…进行了分析" → "分析了"
-- "或许可能会在一定程度上产生某种影响" → "可能有影响"(限定词最多留一个)
-
-### 19. 均质书面腔(零口语、零语气词)
-
-**特征:** 通篇"购买"不用"买"、"使用"不用"用"、"如何"不用"怎么"、"与/和"不用"跟";零语气词零叹词零态度副词。CCL 2023:人类单音节词占比 0.483 对 AI 0.379,语气词密度差 5 倍。
-**问题:** AI 中文一律书面化、四平八稳,不惊讶、不抱怨、不犹豫。真人会混用口语说法,偶尔冒出"吧、嘛、其实、倒是、居然、反正"。仅在语体合适时注入(口语向文体);百科和公文不适用。
-**改前:**
-> 建议用户在购买之前对产品的各项参数进行仔细比较。
-**改后:**
-> 买之前把参数翻一翻,挑个合自己用的。
-
-## 三、结构与节奏模式
-
-### 20. 模板段落与均匀节奏
-
-**特征:** 每段 3-4 行不多不少;每段"中心句+论据+段尾小结"五脏俱全;每句 20-35 字匀速推进;段末必有"因此/所以说/这说明"复读观点。
-**问题:** 句长均匀(低 burstiness)是所有中文 AIGC 检测器的核心统计指标;"每段踩格子"读起来像没有心跳。真人写作详略不均:重要处死磕,次要处一笔带过,有一句话的段落,也有突然的短句。修法:合并该合的段,砍掉段尾复读,长短句硬性交替。
-**改前:**
-> 灵活用工可以降低成本。一方面,企业无需承担全职员工的社保支出;另一方面,可以按需调整人力规模。因此,灵活用工有助于企业控制成本。
-**改后:**
-> 灵活用工省钱是明摆着的:社保不用全额交,人手随业务加减。真正难的是管理,人不是自己的,活儿不好盯。
-
-### 21. 小标题过度包装与编号泛滥
-
-**盯防词:** X之道:…、破局、深度解析、终极指南、双轮驱动、四字对偶编号标题(一、夯实基础;二、精准发力)、"一、二、三"套"1. 2. 3."再套"首先/其次"
-**问题:** 三行内容起三级编号;每节标题工整押韵像目录页文案。人列编号是因为内容需要检索,AI 列编号是输出格式的惯性。
-**改前:**
-> ## 破局之道:战略谈判与全球伙伴关系的双轮驱动
-**改后:**
-> ## 谈判策略与海外合作
-
-### 22. 路标句、预告与标题后热身
-
-**盯防词:** 让我们深入了解、接下来我们一起探讨、话不多说、直接进入正题、本文将从三个方面、以下是你需要知道的;标题下第一句复述标题("性能至关重要。")
-**问题:** 宣布要讲什么,而不是直接讲。标题后的热身句删掉,正文直接上内容。
-**改前:**
-> 今天我们来深入了解缓存机制。话不多说,以下是你需要知道的全部内容。
-**改后:**
-> 缓存分三层:请求记忆、数据缓存、路由缓存。
-
-### 23. 人造金句与断句造势
-
-**特征:** 连排三个以上超短句;单句成段连排;"没有A。没有B。没有C。";名词短语+短评("旧规则,就此终结")。
-**问题:** 每句都想被截图转发,堆短句制造戏剧感。单个短句正常,三连以上的短句轰炸是信号。
-**改前:**
-> 然后,新系统来了。没有对称偏好。没有审美包袱。没有历史负担。旧规则,就此终结。
-**改后:**
-> 新系统改变了搜索方式,因为它不偏爱对称的设计,一些旧假设随之失效。
-
-### 24. 格言公式
-
-**盯防词:** X是Y的Z、X是这个时代的货币、X的尽头是Y、一切X皆Y、好X比好Y更值钱、X的本质是Y(空转时);同族的权威口吻套话:真正的问题在于、说到底、究其根本、从本质上讲、核心在于、问题的关键是
-**问题:** 把普通论断包装成可转发金句,或假装拨开迷雾直指本质——后面接的往往只是普通观点的复述。听着深刻,不添精度。**注意:删掉排比结构不等于删掉金句癖**——改写稿里残留"答案不值钱,问题才值钱"式对仗金句,依然一眼 AI。检查改写稿的对仗密度,和检查原文一样重要。
-**改前:**
-> 好问题,比好答案更值钱。"知道"变得廉价,"做到"变得稀缺。
-**改后:**
-> 会提问比会背答案有用,毕竟答案现在随手能查到,动手做出来的人反而少。
-
-### 25. 假坦诚开场钩子
-
-**盯防词:** 说实话,(独立钩子)、讲真、坦白讲、这么说吧、我跟你讲、我跟你说、你没看错、是的,你没听错、划重点、敲黑板
-**问题:** 自问+戏剧性停顿+假坦诚+揭晓的表演式结构。词本身在句中使用正常,单独成钩子才是信号。
-**改前:**
-> 这钱花得值吗?说实话,得看你多久用一次。
-**改后:**
-> 值不值,取决于你多久用一次。
-
-### 26. 以变更为锚的写作
-
-**盯防词:** 新增了、替代了之前的、相比旧版、此次改动、原有方案存在…问题,因此
-**问题:** 文档、注释写成"讲这次改了什么"而不是"讲现在是什么"。changelog、迁移指南等天然带版本视角的文档豁免。
-**改前:**
-> 新增此函数是为了替代之前遍历全部元素的旧方案。
-**改后:**
-> 此函数用哈希表实现 O(1) 查找。
-
-## 四、标点与排版模式
-
-### 27. 破折号滥用与错排
-
-**规则:** 中文破折号(——,占两字宽)在解释说明、话题转折中是**规范用法,不全禁**——这点与英文版"em dash 零容忍"不同。要处理的是:高频英式插入语"X——也就是说"、成对夹注"——…——"、句尾破折号制造顿悟感、以及错排(用单字宽"—"或"-""--"充当破折号)。替换顺序:句号、逗号、冒号、括号,或重写。目标频率:全文少量出现,一段不超过一处。用户语气样本高频用破折号时按样本保留(见「语气样本校准」)。
-**改前:**
-> 这个术语主要是机构在推广—而不是当地人自己。这种误称一直存在——甚至出现在官方文件里——却很少有人质疑。
-**改后:**
-> 这个术语主要是机构在推广,当地人自己并不这么叫。这种误称一直存在,甚至出现在官方文件里,却很少有人质疑。
-
-### 28. 引号强调癖
-
-**特征:** 给早已日常化的普通词机械加引号("努力""坚持""热爱");通篇密密麻麻的双引号。
-**问题:** 人加引号有明确目的(反讽、专名、引用),AI 按密度撒。
-**改前:**
-> 真正的"成长"从来不是"变强",而是学会与"不确定性"共处。
-**改后:**
-> 成长不是变强,是慢慢习惯很多事说不准。
-
-### 29. 加粗滥用与加粗小标题列表
-
-**特征:** 每段拎两三个名词短语加粗(连年份、百分比都加粗);"- **XX**:解释"的列表模板,内容常复述标题。
-**问题:** 靠格式而不是靠句子本身撑重点。真人长文偶尔加粗一个真正的关键词。
-**改前:**
-> - **用户体验**:全新界面设计,用户体验显著提升。
-> - **性能表现**:通过算法优化,性能大幅增强。
-**改后:**
-> 这次更新换了新界面,算法优化后加载也更快。
-
-### 30. emoji 装饰
-
-**特征:** 🚀💡✅✨ 做列点标记或小标题前缀,每条一个、位置固定。
-**问题:** 规律性强的 emoji 是装饰不是情绪;真人用 emoji 零散随性。
-**改前:**
-> 🚀 **发布阶段**:产品第三季度上线
-> 💡 **核心洞察**:用户偏爱简洁
-**改后:**
-> 产品第三季度上线。用户偏爱简洁的设计。
-
-### 31. 全角半角混用与标点错配
-
-**特征:** 中文句子里冒出半角逗号句号(", "".")、半角括号包中文、并列成分用逗号不用顿号("适合学生,上班族,自由职业者")、简体文里突兀混入「」、同段两套引号来回跳。
-**问题:** 同段落忽全忽半是机器拼接的硬痕迹。⚠️ 弱信号,须与其他证据聚簇:港台文本用「」正常,技术社区有成文的「」规范,中英文间加空格是排版规范党也推荐的习惯。
-**改前:**
-> 实验分为两组(对照组和实验组), 每组50人, 差异显著(p<0.05).
-**改后:**
-> 实验分成对照组和实验组,每组50人,差异显著(p<0.05)。
-
-## 五、沟通与残留模式
-
-### 32. 对话残留
-
-**盯防词:** 以下是、希望这对您有帮助、当然可以!、如果您还想了解…请随时告诉我、需要我继续吗、让我为您
-**问题:** 聊天回复直接粘成正文,客服框架句原样残留。整句删除。
-**改前:**
-> 以下是关于法国大革命的概述。希望这些内容对您有帮助!
-**改后:**
-> 法国大革命始于1789年,财政危机和粮食短缺引发了大范围动荡。
-
-### 33. 知识截止声明与臆测填空
-
-**盯防词:** 截至目前的公开信息、根据公开资料、由于相关信息有限、据推测、据信、为人低调、鲜少公开露面、很可能出生于/成长于
-**问题:** 两个亲缘毛病:(a) 截止日期免责声明残留;(b) 查无来源时写一段"查不到"再用套话编合理化背景("为人低调""很可能成长于中产家庭")。说清什么是未知,或整句删掉;不给猜测穿事实的外衣。
-**改前:**
-> 关于她早年经历的公开信息较少,这表明她为人低调。她很可能成长于一个中产家庭。
-**改后:**
-> 现有资料没有记载她的早年经历。(或直接删掉这一节。)
-
-### 34. 谄媚语气
-
-**盯防词:** 这是一个非常好的问题、您说得完全正确、您的观察很敏锐、这个观点很有见地、非常感谢您的指正
-**问题:** 对话助手的讨好腔渗进正文。删掉,直接进入实质内容。
-**改前:**
-> 这是一个非常好的问题!您说得完全正确,这确实是一个复杂的话题。您提到的经济因素非常有见地。
-**改后:**
-> 你提到的经济因素确实相关。
-
-### 35. 假互动与引流结尾
-
-**盯防词:** 你觉得呢?、你有没有类似的经历?、欢迎在评论区留言讨论、希望对你有帮助;点赞关注、点赞收藏、转发支持、评论区扣1
-**问题:** 万能互动问句和机械引流话术。真人求互动会问具体的事,AI 问的永远是换哪篇都能用的问句。
-**改前:**
-> 以上就是五个时间管理方法,希望对你有帮助。你平时怎么管理时间?欢迎评论区分享~
-**改后:**
-> (删掉"希望对你有帮助"和万能互动问句,停在最后一个方法上。真要引读者说话,问一个从正文内容里长出来的具体问题。)
-
-### 36. 骑墙不表态
-
-**盯防词:** 见仁见智、各有利弊、萝卜青菜各有所爱、时间会证明一切、众口难调、存在即合理、需根据实际情况选择
-**问题:** 拒绝选边是 AI 的默认安全策略,"假平衡"读起来就是机器。观点文里选一边并给理由;确实两可的事,写清各自适用的具体条件,而不是甩一句"见仁见智"。(百科等中立文体本就不该表态,不适用本条。)
-**改前:**
-> 这两个框架各有利弊,选择哪个见仁见智,时间会证明一切。
-**改后:**
-> 选A。理由就一条:B的文档三个月没更新,issue没人管。
-
-## 模型指纹速查(参考)
-
-不同模型的 AI 味重心不同,可辅助定位,不作硬规则:
-
-- **DeepSeek R1**:"这不是X,而是Y"式否定重定义+认知拔高;量子/熵增/坍缩级跨领域比喻;伪精确数字("约73%""凌晨1点17分"——无出处的精确数字按任务规则 3 处理:删或换模糊量);固定意象库(齿轮/青苔/霓虹)。
-- **GPT 系**:欧化翻译腔最重(§16、§17);中英文间机械加空格且全篇零例外;简体文混出「」。
-- **Claude**:"你说得完全正确!"式谄媚(§34);结构过稳过全、通篇四平八稳的报告体(§20)。
-- **文心一言**:套话最重,"随着…的发展"开头+"让我们共同期待"结尾(§2、§8)。
-- **Kimi**:教材感工整文风,每段完美承上启下(§20、§22)。
-- **豆包**:短视频口播腔,"家人们""绝了"+密集感叹号+emoji+数字钩子标题。
-- **通义千问**:规范公文体,"第一/第二/第三"分点反射(§10、§21)。
-
-## 检测指南
-
-### 不要误伤(中文特有的假阳性)
-
-真人也会命中上面的多条模式。改写前先确认不是在错杀正常中文:
-
-- **公文、新闻通稿、学术论文的规范用语。** "进行""作出""予以""综上所述(论文结论节)""彰显"在这些语体里是成文规范,不是 AI 证据。语体优先于词表。
-- **四字成语本身。** 成语是中文的正常部件;密度和强行对仗才是信号(§12),孤立的"捉襟见肘"不是。
-- **港台及翻译文本的「」。** 直角引号是港台规范、技术社区惯例;只有简体语境突兀混用才算弱信号(§31)。
-- **文学文本的破折号与排比。** 鲁迅、钱钟书式承担真实转折功能的破折号是合法的;判据是能否无损换成逗号或括号。
-- **中英文间的空格。** 排版规范党也推荐;只有"机械一致+与其他 tell 共现"才可疑。
-- **单个路标词。** 一个"然而"、一个"此外"不是 tell;短段内三个以上同现才是(§10)。
-- **无主句。** 中文天然省略主语,"不用写配置文件"是地道中文,不是 AI 被动句。
-- **完美的语法和一致的文风。** 专业作者和编辑过的稿子就是这样。
-- **引用与转述。** 引语、标题、专名、被讨论(而非被使用)的词,一律不改。
-
-拿不准时,看**聚簇**而不是孤例。一个破折号什么都说明不了;破折号+三连排比+"赋能"+"综上所述"结尾,就是供述。
-
-### 人类信号(保护这些)
-
-看到以下特征,倾向于不动——过度编辑会毁掉真人味:
-
-- **具体、罕见、难以编造的细节。** 真实地址、奇怪的引语、"我牙医楼上那家律所"。LLM 把细节磨圆,人囤积细节。
-- **矛盾和没想清楚的地方。** "我觉得挺好,但说不上来哪里别扭。"AI 默认给干净结论。
-- **有年代感的梗和圈层黑话。** 能定位到具体年份和亚文化的说法。
-- **口语词、语气词、态度副词。** "居然""反正""倒是""算了吧"是真人指纹(CCL 2023:AI 语气词密度只有人类的 1/5)。
-- **长短句起伏。** 真文章有一句话的段落,也有绕来绕去的长句。
-- **真实的自我打断。** "(写到这里我犹豫了一下,还是保留原说法。)"
-- **2022年11月30日(ChatGPT 发布)之前的文本。** 基本不可能是 LLM 写的。
-
-### 防过度纠偏(装人味是新的 AI 味)
-
-去 AI 味的常见翻车方式,逐条自查改写稿:
-
-- **别编第一人称经历。** 中立原文改成"我当年…"是虚构,违反任务规则 3。这是最严重的一类翻车。
-- **别把所有文体改成同一种"假口语腔"。** 每篇都是"实打实""说白了""靠谱"的统一腔调,本身就是模板。口语化要匹配原文语域和作者声音。
-- **别故意加错别字、堆口头禅、乱掺语气词。** 用力过猛的"不完美"比 AI 味更尴尬。
-- **别为躲重复搞同义词轮换。** 那是 tell,不是解药(§14)。
-- **删了结构,别留癖好。** 拆掉"第一第二第三"之后,检查对仗金句(§24)、"不是X而是Y"(§11)是否还密集残留。
-- **紧张、动作段落本就该短句密集,别为拉句长指标硬塞长句。**
-
----
-
-## 调用模式
-
-**粘贴文本(默认)。** 用户在对话里给文本。跑完整流程,交付初稿、审计要点、终稿。
-
-**文件模式。** 用户指向文件。读取后在内部跑初稿 → 审计 → 终稿循环,把文件原地改写成终稿。只人味化散文部分:代码块、frontmatter、数据、链接目标不动。对话里报一份简短的修改摘要,不要把全文贴回来。
-
-**嵌入模式。** 其他任务或 agent 把本 skill 当作大流程的一步(改 PR 描述、commit message、文档)。内部跑循环,只输出终稿文本。不要初稿、不要审计清单、不要摘要。
-
-## 流程与输出
-
-1. 通读原文,标出命中的模式。
-2. 写**初稿改写**。检查:朗读顺不顺、句长有没有起伏、有没有用朴素的"是/有"、语域是否贴合原文。
-3. 自问三个问题:**"这段哪里还一眼 AI?"**、**"改写稿里有没有原文没有的事实、人名、数字、经历?"**、**"有没有掉进「防过度纠偏」清单?"** 简要作答。编造出来的"人味"比 AI 味更糟。
-4. 修订成**终稿**,消掉审计发现的问题。
-5. 终审用**朗读测试**:出声读一遍,像正常人写给读者的才算过;像通稿、像课件、像励志视频旁白,回炉。
-
-粘贴文本模式交付初稿、审计要点、终稿(可附简短修改摘要);文件和嵌入模式按「调用模式」交付。
-
-## 参考
-
-- 上游项目:[blader/humanizer](https://github.com/blader/humanizer)(基于 [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing))
-- [中文维基百科:AI 生成文的特徵](https://zh.wikipedia.org/wiki/Wikipedia:AI%E7%94%9F%E6%88%90%E6%96%87%E7%9A%84%E7%89%B9%E5%BE%B5)(中文社群独立总结)
-- 北京语言大学《人工智能生成语言与人类语言对比研究》(CCL 2023):159 项特征、SVM 分类准确率 97.27%,本 skill 多项量化依据来源
-- HC3 语料库(arXiv 2301.07597);虎嗅"AI味到底是什么味儿"实测(对偶句 4 次对 0.67 次)
-- 余光中《怎样改进英式中文——论中文的常态与变态》("进行/作出"万能动词批评的原始出处)
-
-核心洞察:LLM 用统计算法猜"下一个最可能的词",结果天然趋向"适用于最多场景的最安全表达"。去 AI 味的本质不是删词,是把只属于这一篇文章的具体、立场和节奏放回去。
+- **Soi:** Tóm lại, Nhìn chung, Có thể thấy, Hãy nhớ rằng, Tương lai đang ở phía trước, Hãy cùng chờ đón, hứa hẹn một tương lai tươi sáng; câu cuối dạy người đọc ("Trước khi..., hãy..."); câu hỏi kết quay về bài học
+- **Vì sao:** Đoạn kết rời khỏi nội dung, trao cho người đọc một bài học hay lời chúc gắn vào bài nào cũng được. Phép thử: câu cuối đem sang một bài cùng loại khác vẫn hợp thì đó là dấu vết AI. Cách sửa là dừng ở sự việc cụ thể cuối cùng. Câu hỏi kết vẫn giữ được nếu nó hỏi về một việc cụ thể người đọc đã thấy, đã làm hoặc sắp chọn.
+- **Trước:** Ánh sao lại thành chấm nhọn. Trước khi tin một con số, kiểm lại cái thước cho ra con số đó. Còn bạn, có cây thước nào, cái cân hay cái máy đo, mà bạn tin mỗi ngày nhưng chưa từng kiểm lại không?
+- **Sau:** Ánh sao lại thành chấm nhọn. Nhà bạn có cái cân hay cái máy đo nào ngày nào cũng tin mà chưa từng kiểm lại không? (Cặp câu thật trong caption video về kính Hubble của kênh Thân Tâm Tuệ.)
+
+## Hai. Mẫu từ ngữ và câu
+
+### 9. Từ vựng AI và ẩn dụ mòn
+
+- **Soi:** nâng tầm, kiến tạo, khai phá, chìa khóa, bệ phóng, đòn bẩy, lan tỏa, hệ sinh thái, hành trình (nghĩa bóng), bức tranh toàn cảnh, giá trị cốt lõi, giải pháp toàn diện, tối ưu hóa, đột phá, thay đổi cuộc chơi, cách mạng hóa, vô vàn, vô cùng quan trọng
+- **Vì sao:** Những từ này không gắn với một hành động cụ thể nào nên hợp với mọi chủ đề. Một từ đứng lẻ thì chưa sao, nhưng đi thành cụm là dấu hiệu mạnh. Cách kiểm nhanh: tìm cả bài các chữ "nâng tầm", "kiến tạo", "hệ sinh thái", gặp chỗ nào thì hỏi xem cụ thể là làm gì.
+- **Trước:** Chúng tôi lấy AI làm đòn bẩy, kiến tạo hệ sinh thái nội dung toàn diện, nâng tầm trải nghiệm cho mọi nhà sáng tạo.
+- **Sau:** Chúng tôi làm một công cụ dùng AI cho người làm nội dung. (Nếu bản gốc nói công cụ làm được việc gì, chẳng hạn lên dàn ý hay đăng bài, thì ghi thẳng việc đó.)
+
+### 10. Từ nối đầu câu dày đặc
+
+- **Soi:** Bên cạnh đó, Ngoài ra, Hơn nữa, Đồng thời, Thêm vào đó, Thứ nhất... Thứ hai..., Trước hết... Cuối cùng, Không những thế, Có thể thấy, Đáng chú ý là, Nghĩa là, Tức là
+- **Vì sao:** Tiếng Việt nối ý chủ yếu bằng mạch nội dung, không cần cắm biển chỉ đường ở đầu mỗi câu. "Nghĩa là", "Tức là" đứng đầu câu thường chỉ nhắc lại câu trước. Một chữ "ngoài ra" chưa phải dấu hiệu; ba chữ trở lên trong một đoạn ngắn mới đáng sửa.
+- **Trước:** Phòng khám mở cửa cả Chủ nhật. Bên cạnh đó, bệnh nhân có thể đặt lịch qua Zalo. Ngoài ra, phòng khám còn nhận bảo hiểm y tế. Hơn nữa, kết quả xét nghiệm được gửi qua email trong ngày.
+- **Sau:** Phòng khám mở cửa cả Chủ nhật, nhận bảo hiểm y tế, cho đặt lịch qua Zalo và gửi kết quả xét nghiệm qua email trong ngày.
+
+### 11. Đối lập giả
+
+- **Soi:** không chỉ là... mà còn là..., không phải X mà là Y, không đơn thuần là..., X là một việc, Y là việc khác, Không phải A. Không phải B. Mà là C., Họ không X. Họ Y., X chứ không Y
+- **Vì sao:** Đây là khuôn câu bị người đọc Việt nhận ra nhanh nhất. Vế phủ định dựng lên một ý không ai nói để vế sau nghe sâu hơn, trong khi vế sau thường chỉ là một ý bình thường. Chỉ giữ khuôn này khi vế phủ định sửa một hiểu lầm có thật, hoặc khi hai vế mang hai thông tin khác loại; một bài giữ tối đa một lần. Khi bỏ khuôn "không chỉ... mà còn" trên hai ý có thật, hãy nối lại bằng "vừa... vừa..." thay vì chặt thành hai câu rời.
+- **Trước:** Tôi muốn dừng lại ở chỗ này một chút. Đi tìm thông tin về món hàng là một việc. Chọn món nào đáng nhập là một việc khác. Khi AI trả lời trơn tru, mình dễ tưởng nó vừa tìm giỏi vừa chọn đúng.
+- **Sau:** Tìm thông tin về món hàng và chọn món nào đáng nhập là hai việc khác nhau. Khi AI trả lời trơn tru, mình dễ tưởng nó vừa tìm giỏi vừa chọn đúng. (Cặp câu thật trong bài Substack "Giao AI đi tìm, đừng giao AI chọn": bản đã đăng và bản sửa lại.)
+
+### 12. Bộ ba gượng và câu song song
+
+- **Soi:** ba tính từ hay ba danh từ trừu tượng cân nhau ("nhanh chóng, chính xác và hiệu quả", "kiến thức, kỹ năng và tư duy"), ba vế cùng khuôn ("Dev cần..., QA cần..., Ops cần..."), ba động từ cho đủ nhịp ("bạn nói, nó làm, bạn chỉnh")
+- **Vì sao:** Mô hình hay gom ý thành bộ ba cho tròn nhịp, dù nội dung không đủ ba ý riêng. Liệt kê ba thứ là chuyện bình thường trong tiếng Việt, nên chỉ sửa khi bộ ba rỗng, khi nó nói lại ý vừa nói, hoặc khi nhiều bộ ba nối nhau. Nguồn thật sự có ba thứ khác nhau thì giữ đủ ba. Đừng đổi ba động từ thành ba từ đồng nghĩa chỉ để né máy quét.
+- **Trước:** Bạn nói việc cần làm, nó tự bấm, gõ, cuộn qua các app, đổi ý thì nói chen vào. (...) Bạn nói, nó làm, bạn chen vào chỉnh.
+- **Sau:** Bạn nói việc cần làm, nó tự bấm, gõ, cuộn qua các app, đổi ý thì nói chen vào. (Cặp câu thật trong một bài Facebook về Skydive đăng ngày 15/12/2026. Bộ ba "bấm, gõ, cuộn" tả đúng việc máy làm nên được giữ; câu bộ ba cuối bài chỉ nói lại câu đầu nên bị bỏ.)
+
+### 13. Né "là", "có", "ở"
+
+- **Soi:** đóng vai trò là, được xem như là, sở hữu, tự hào sở hữu, mang trong mình, tọa lạc tại, được biết đến như, nằm ở sự
+- **Vì sao:** Mô hình né câu đơn giản "X là Y", "X có Z" và vòng qua những cụm từ cồng kềnh. Đây chỉ là dấu hiệu phụ: "đóng vai trò" hay "sở hữu" đứng lẻ vẫn là từ hợp lệ, chỉ nên sửa khi chúng xuất hiện dày đặc.
+- **Trước:** Phòng tranh đóng vai trò là không gian trưng bày nghệ thuật đương đại, sở hữu bốn phòng triển lãm độc lập.
+- **Sau:** Phòng tranh là nơi trưng bày nghệ thuật đương đại, có bốn phòng triển lãm riêng.
+
+### 14. Đổi từ đồng nghĩa để né lặp
+
+- **Soi:** cùng một đối tượng được gọi bằng nhiều tên trong vài câu: "công ty, doanh nghiệp, đơn vị, tổ chức", "nhân vật chính, người hùng, nhân vật trung tâm", "công cụ, trợ lý, nền tảng, giải pháp"
+- **Vì sao:** Mô hình bị phạt khi lặp từ nên cứ vài câu lại đổi tên gọi. Người Việt viết tự nhiên thì lặp tên, dùng đại từ hoặc lược hẳn chủ ngữ. Đổi tên liên tục làm người đọc tưởng đang nói về nhiều đối tượng khác nhau. Thuật ngữ cũng vậy: đã gọi là "cơ sở dữ liệu" thì nửa sau đừng đổi thành "database".
+- **Trước:** Nhân vật chính gặp rất nhiều thử thách. Người hùng của chúng ta phải vượt qua vô vàn trở ngại. Cuối cùng, nhân vật trung tâm cũng giành chiến thắng.
+- **Sau:** Nhân vật chính phải vượt qua rất nhiều thử thách, và cuối cùng thì thắng.
+
+### 15. Phạm vi giả và liệt kê cho đủ
+
+- **Soi:** từ... đến... nối hai thứ không cùng thang đo ("từ sinh viên đến tổng giám đốc"), từ... đến... rồi đến..., dù là... hay..., bao gồm A, B, C, v.v., trên mọi phương diện, đáp ứng mọi nhu cầu
+- **Vì sao:** "Từ X đến Y" chỉ có nghĩa khi X và Y nằm trên cùng một thang đo. Danh sách "bao gồm... v.v." thường chỉ là một từ chung kèm vài từ cùng trường nghĩa, liệt kê cho đủ chứ không giúp gì người đọc. Phạm vi có thật theo nghĩa đen thì giữ ("từ 9 giờ đến 11 giờ", "từ cơ bản đến nâng cao").
+- **Trước:** Khóa học phù hợp với tất cả mọi người, từ sinh viên đến giám đốc, đáp ứng mọi nhu cầu học tập, bao gồm học trực tuyến, livestream, hỏi đáp cộng đồng, v.v.
+- **Sau:** Khóa học chủ yếu là bài giảng trực tuyến, có thêm các buổi livestream và nhóm hỏi đáp. (Nếu bản gốc nói khóa học dành cho ai thì ghi đúng nhóm người đó.)
+
+### 16. Bị động và đại từ dịch từ tiếng Anh
+
+- **Soi:** được hoặc bị + động từ + bởi, "Điều này giúp", "Điều này cho thấy" ở đầu câu, ", điều này khiến...", "nó" chỉ sự vật lặp nhiều lần, chuỗi "của... của... của", là một trong những... nhất, những con số biết nói, công cụ cho phép bạn
+- **Vì sao:** Đây là cú pháp tiếng Anh còn sót lại sau khi dịch: "be done by" thành "được làm bởi", "This" thành "Điều này", "which" thành ", điều này", "of" thành chuỗi "của". Tiếng Việt thường để người làm đứng đầu câu, hoặc dùng bị động ý niệm ("kết quả tự lưu"). "Được" mang nghĩa tốt nên "được giảm lương" là sai sắc thái. Câu không có chủ ngữ thì không phải lỗi, vì tiếng Việt vốn hay lược chủ ngữ.
+- **Trước:** Hồ sơ được xét duyệt bởi hội đồng tuyển sinh của trường. Tốc độ của trang thanh toán của cửa hàng phụ thuộc vào gói máy chủ, điều này khiến nó thường bị chậm vào giờ khuyến mãi.
+- **Sau:** Hội đồng tuyển sinh của trường xét duyệt hồ sơ. Tốc độ trang thanh toán của cửa hàng phụ thuộc vào gói máy chủ, nên vào giờ khuyến mãi trang thường bị chậm.
+
+### 17. Động từ rỗng và danh từ hóa
+
+- **Soi:** tiến hành, thực hiện, tiến hành thực hiện, triển khai thực hiện, đưa ra quyết định, cung cấp sự hỗ trợ, có sự tham gia của, "việc" hay "sự" + động từ, quá trình, công tác, một cách + tính từ ("một cách nhanh chóng", "một cách toàn diện")
+- **Vì sao:** Một động từ rỗng ghép với danh từ trừu tượng được dùng thay cho một động từ đơn giản. Phần lớn chữ "tiến hành", "thực hiện" trong văn thường có thể bỏ mà nghĩa không đổi. "Một cách + tính từ" là lối dịch đuôi "-ly" của tiếng Anh. Công văn và văn bản pháp quy dùng những chữ này theo thể thức, xem mục "Đừng sửa nhầm".
+- **Trước:** Chúng tôi sẽ tiến hành thực hiện việc phân tích ý kiến của khách hàng một cách kỹ lưỡng, đưa ra những điều chỉnh phù hợp đối với tính năng và giải quyết các tồn đọng một cách triệt để.
+- **Sau:** Chúng tôi sẽ đọc kỹ ý kiến của khách hàng, chỉnh lại tính năng cho phù hợp và giải quyết dứt điểm những việc còn tồn.
+
+### 18. Rào đón chồng chất và chữ lót
+
+- **Soi:** có thể phần nào, dường như có khả năng, về cơ bản, nhìn chung, có thể nói, thực sự, thật sự, phải cân nhắc kỹ, chưa chắc, "Tôi nghĩ" hay "Tôi cho rằng" lặp ở mọi luận điểm
+- **Vì sao:** Mô hình chồng hai, ba lớp rào trong một mệnh đề, hoặc đặt "tôi nghĩ" trước mọi nhận định. Nếu có giới hạn thật thì nói thẳng giới hạn đó ("mới thử trên 2 máy", "số liệu tính đến tháng 11"). Chỉ giữ một lớp rào khi nguồn thật sự chưa chắc, và đừng làm câu khẳng định mạnh hơn nguồn.
+- **Trước:** Nên chừa 40-60 GB trống, Mac SSD 256 GB phải cân nhắc kỹ.
+- **Sau:** Nên chừa 40-60 GB trống. Mac SSD 256 GB phải cân nhắc kỹ, vì một máy ảo phình đủ 64 GB đã chiếm 1/4 ổ. (Cặp câu thật trong một bài Facebook đăng ngày 09/12/2026. Lần sửa đầu xóa hẳn lời khuyên "phải cân nhắc kỹ" và bị người duyệt trả lại vì mất mệnh đề. Bản cuối giữ lời khuyên và thêm giới hạn tính từ hai con số đã có trong bài.)
+
+### 19. Hán-Việt nặng và giọng sách vở sai chỗ
+
+- **Soi:** sử dụng (thay vì dùng), phương tiện di chuyển, nơi cư trú, thân nhân, mua sắm (thay vì mua), tham khảo, đưa ra quyết định, rất mong nhận được sự xem xét, kiến tạo giá trị, khơi nguồn cảm hứng, vươn tầm; cả bài không có một tiểu từ hay chữ thái độ nào dù thể loại là thân mật
+- **Vì sao:** Mô hình viết tiếng Việt theo một giọng sách vở đều đều: viết "sử dụng" chứ không viết "dùng", và không bao giờ ngạc nhiên, than phiền hay lưỡng lự. Người thật trộn khẩu ngữ khi thể loại cho phép, và thỉnh thoảng có "thì", "mà", "cũng", "chắc", "hóa ra". Trước khi đổi một từ Hán-Việt, cần hỏi xem từ thuần Việt có giữ đúng nghĩa và đúng ngữ vực không. Với văn bách khoa và công văn, đừng đổi.
+- **Trước:** Quý khách nên tham khảo kỹ các thông số kỹ thuật của sản phẩm trước khi đưa ra quyết định mua sắm.
+- **Sau:** Trước khi mua, nhớ xem kỹ thông số của sản phẩm. (Áp cho một bài blog mua sắm; trên trang thông tin chính thức của cửa hàng thì có thể giữ câu gốc.)
+
+### 20. Chữ đệm dịch: "một", "các", "những", "của bạn"
+
+- **Soi:** "một" trước mọi danh từ (dịch "a" và "an"), "các" hay "những" trước mọi danh từ số nhiều, "của bạn", "của chúng tôi" sau mọi danh từ
+- **Vì sao:** Tiếng Anh bắt buộc có mạo từ, số nhiều và sở hữu, còn tiếng Việt thì không. Dịch nguyên những chữ đó sang làm câu dài và lạ tai, dù người đọc đã rõ là ai và bao nhiêu.
+- **Trước:** Bạn chỉ cần mở một trình duyệt của bạn, đăng nhập vào một tài khoản của bạn và chọn các mục mà bạn muốn tải về.
+- **Sau:** Chỉ cần mở trình duyệt, đăng nhập tài khoản rồi chọn mục muốn tải về.
+
+### 21. Cụm dịch từng chữ từ tiếng Anh
+
+- **Soi:** mở khóa tiềm năng, điều hướng sự phức tạp, trải nghiệm liền mạch, tận dụng sức mạnh của, ở cuối ngày, đặt X lên làm trọng tâm, mang lại tác động có ý nghĩa, ở cấp độ cốt lõi, Hy vọng email này tìm thấy anh khỏe mạnh, đưa X lên một tầm cao mới
+- **Vì sao:** Đây là thành ngữ và khuôn câu tiếng Anh dịch từng chữ ("unlock potential", "at the end of the day", "seamless experience"). Người Việt không nói như vậy ngoài đời. Cách sửa là tìm xem câu tiếng Anh gốc muốn nói gì, rồi viết lại ý đó theo cách người Việt nói.
+- **Trước:** Hy vọng email này tìm thấy chị khỏe mạnh. Ở cuối ngày, tính năng mới sẽ mở khóa tiềm năng của đội bán hàng và mang lại trải nghiệm liền mạch cho khách.
+- **Sau:** Chào chị. Tính năng mới sẽ giúp đội bán hàng làm việc tốt hơn và giúp khách mua hàng thuận tiện hơn. (Nếu bản gốc nói rõ tốt hơn ở chỗ nào thì ghi thẳng chỗ đó.)
+
+### 22. Cặp từ đôi chất đống
+
+- **Soi:** chuyên nghiệp và tận tâm, đa dạng và phong phú, nhanh chóng và hiệu quả, toàn diện và bền vững, rõ ràng và minh bạch, an toàn và tiện lợi, sang trọng và lịch sự, chu đáo và tận tình
+- **Vì sao:** Mô hình gắn một cặp tính từ gần nghĩa vào gần như mọi danh từ, nên chữ thứ hai không thêm thông tin gì. Tiếng Việt vốn giàu từ ghép, vì vậy chỉ sửa khi cặp đôi xuất hiện dày đặc hoặc hai chữ trùng nghĩa. Hai chữ chỉ hai tiêu chí khác nhau ("nhanh và rẻ") thì giữ. Công văn có những cặp đã thành thể thức ("chặt chẽ, hiệu quả") thì cũng giữ.
+- **Trước:** Nhà hàng có không gian sang trọng và lịch sự, thực đơn đa dạng và phong phú, đội ngũ phục vụ chu đáo và tận tình.
+- **Sau:** Nhà hàng bày biện sang trọng, thực đơn nhiều món, nhân viên phục vụ chu đáo.
+
+### 23. Câu cụt vì cắt chữ
+
+- **Soi:** động từ thiếu bổ ngữ kết quả ("không giải quyết vấn đề" thay vì "không giải quyết được vấn đề"), vế "Vì..." thiếu "nên", vế "Nếu..." thiếu "thì" trong câu dài, câu định nghĩa thiếu "là", từ ghép bị cắt còn một tiếng ("rà", "rườm", "bỡ"), cụm danh từ bị cắt gọn kiểu dịch máy ("giữ giỏ" thay vì "giữ giỏ hàng")
+- **Vì sao:** Khi bị ép viết ngắn, mô hình cắt luôn cả những chữ mà câu tiếng Việt cần để trọn nghĩa. Câu đọc lên bị hẫng, có khi còn đổi nghĩa: "không tìm nguyên nhân" là không chịu tìm, còn "không tìm ra nguyên nhân" là đã tìm mà chưa thấy. Lỗi này cũng hay sinh ra khi sửa văn AI quá tay, nên phải soát cả bản sửa.
+- **Trước:** Đội đã thử ba cách mà vẫn không giải quyết vấn đề, cũng không tìm nguyên nhân. Vì máy chủ chưa có bộ nhớ đệm, trang tải chậm gấp ba. Quy trình còn rườm khiến nhân viên mới bỡ.
+- **Sau:** Đội đã thử ba cách mà vẫn không giải quyết được vấn đề, cũng không tìm ra nguyên nhân. Vì máy chủ chưa có bộ nhớ đệm nên trang tải chậm gấp ba. Quy trình còn rườm rà khiến nhân viên mới bỡ ngỡ.
+
+### 24. Trượt ngôi "bạn" và xưng hô lệch
+
+- **Soi:** bài kể chuyện ở ngôi "tôi" bỗng chuyển sang "bạn" kiểu diễn giả ("Nếu bạn không..., có lẽ bạn chưa hiểu..."), "chúng ta" dùng để kéo đồng thuận giả, "bạn" trong thư gửi sếp hay khách hàng, "anh/chị" rải khắp một bức thư gửi đúng một người
+- **Vì sao:** Tiếng Anh chỉ có "you", còn tiếng Việt chọn xưng hô theo quan hệ. Mô hình mặc định dùng "bạn" và hay trượt từ chuyện của mình sang giọng giảng bài kiểu sách self-help. Cần giữ nhất quán một cách xưng hô theo tác giả và người nhận. Đừng đoán tuổi hay giới của người nhận; chưa rõ thì giữ xưng hô gốc hoặc hỏi lại.
+- **Trước:** Tuần trước tôi mất gần hai ngày mới tìm ra lỗi đồng bộ đơn hàng. Nếu bạn không đọc log từ đầu, bạn sẽ không bao giờ hiểu hệ thống của bạn đang làm gì.
+- **Sau:** Tuần trước tôi mất gần hai ngày mới tìm ra lỗi đồng bộ đơn hàng. Không đọc log từ đầu thì không bao giờ hiểu được hệ thống đang làm gì.
+
+## Ba. Mẫu cấu trúc và nhịp
+
+### 25. Nhịp câu đều tăm tắp
+
+- **Soi:** nhiều câu liền nhau dài xấp xỉ nhau và ngắt phẩy ở cùng một chỗ; đoạn nào cũng 2-3 câu; đoạn nào cũng theo khuôn câu chủ đề, lý lẽ rồi câu tóm; chuỗi câu ngắn cùng khuôn ("Một việc thôi. Đủ để bắt đầu.")
+- **Vì sao:** Độ dài câu đều nhau là một trong những tín hiệu thống kê mà các máy dò văn AI dựa vào, và đọc lên nghe như không có nhịp thở. Người viết thật có chỗ nói kỹ, chỗ lướt qua, có đoạn chỉ một câu, có câu dài vòng vèo. Cách sửa: gộp những đoạn nên gộp, bỏ câu tóm cuối đoạn, để câu dài và câu ngắn xen nhau. Đừng chèn câu cụt giả (mẫu 28) chỉ để phá nhịp.
+- **Trước:** Thuê lao động thời vụ giúp doanh nghiệp giảm chi phí. Một mặt, doanh nghiệp không phải đóng đủ bảo hiểm như với nhân viên chính thức. Mặt khác, doanh nghiệp có thể tăng giảm nhân sự theo nhu cầu. Vì vậy, thuê lao động thời vụ giúp doanh nghiệp kiểm soát chi phí.
+- **Sau:** Thuê lao động thời vụ giúp doanh nghiệp đỡ tốn tiền, vì không phải đóng đủ bảo hiểm như với nhân viên chính thức. Việc nhiều thì thuê thêm người, việc ít thì cho nghỉ bớt.
+
+### 26. Tiêu đề khẩu hiệu và đề mục rập khuôn
+
+- **Soi:** tiêu đề Viết Hoa Mọi Chữ theo kiểu tiếng Anh, tiêu đề khẩu hiệu ("Bí quyết...", "Chìa khóa vàng...", "Đột phá:"), bộ đề mục Hán-Việt đối xứng (Tổng quan, Hiện trạng, Thách thức và cơ hội, Giải pháp, Kết luận), ba tầng đánh số cho ba dòng nội dung, tiêu đề kiểu hỏi đáp báo trước nội dung
+- **Vì sao:** Người viết đánh số khi nội dung cần tra cứu, còn mô hình đánh số vì thói quen định dạng. Tiếng Việt chỉ viết hoa chữ đầu của tiêu đề và tên riêng; Title Case là thói quen của tiếng Anh.
+- **Trước:** ## Chìa Khóa Vàng: Chiến Lược Đàm Phán Và Hợp Tác Quốc Tế Song Hành
+- **Sau:** ## Đàm phán và hợp tác với đối tác nước ngoài
+
+### 27. Câu dẫn báo trước và câu lặp tiêu đề
+
+- **Soi:** Hãy cùng tìm hiểu, Cùng khám phá nhé, Bài viết này sẽ giúp bạn, Dưới đây là tất cả những gì bạn cần biết, Không để bạn chờ lâu, Điều quan trọng cần lưu ý là; câu đầu dưới tiêu đề nhắc lại chính tiêu đề ("Hiệu năng là yếu tố vô cùng quan trọng.")
+- **Vì sao:** Văn bản thông báo mình sắp nói gì thay vì nói luôn. Cách sửa là bỏ câu khởi động dưới tiêu đề và vào thẳng nội dung.
+- **Trước:** (Dưới tiêu đề "Phí giao hàng") Phí giao hàng là yếu tố vô cùng quan trọng mà khách hàng nào cũng quan tâm. Hãy cùng điểm qua chi tiết. Đơn nội thành dưới 300.000 đồng tính phí 20.000 đồng.
+- **Sau:** (Dưới tiêu đề "Phí giao hàng") Đơn nội thành dưới 300.000 đồng tính phí 20.000 đồng.
+
+### 28. Câu chốt một dòng và chuỗi câu cụt
+
+- **Soi:** một câu ngắn đứng riêng thành đoạn để nhắc lại ý trước ("Và đó chính là chìa khóa."); từ ba câu cụt liền nhau trở lên ("Không kế hoạch. Không tiền. Không đường lui."); cụm danh từ kèm lời bình ("Luật chơi cũ, chính thức khép lại."); câu chốt đứng riêng ngay trước đường link cuối bài
+- **Vì sao:** Mô hình muốn câu nào cũng đáng chụp màn hình chia sẻ, nên chặt câu để dựng kịch tính. Một câu ngắn thì bình thường, và câu ngắn mang thông tin mới thì nên giữ. Câu chốt chỉ nói lại ý đã có thì bỏ.
+- **Trước:** Con bot mở app bấm thử trong đó, máy thật yên. (...) Giờ con bot có máy riêng để bấm, bàn phím về lại tay tôi.
+- **Sau:** Con bot mở app bấm thử trong đó, máy thật yên. (Cặp câu thật trong một bài Facebook đăng ngày 09/12/2026. Câu chốt cuối bài nói lại câu ở đoạn 3 nên bị bỏ, và bài dừng ở lời dặn bảo mật.)
+
+### 29. Châm ngôn rỗng
+
+- **Soi:** Suy cho cùng, X là Y của Z; X là tấm gương, mạch máu hay ngôn ngữ của Y; Điểm cuối của X là Y; Câu hỏi hay đáng giá hơn câu trả lời hay; Vấn đề thật sự nằm ở; Bản chất của X là; câu "chưa chắc" tách riêng làm câu chốt ("Quán đông chưa chắc là quán sắp đông thêm.")
+- **Vì sao:** Mô hình gói một nhận định bình thường thành câu đáng chia sẻ, hoặc làm như vừa vén màn chỉ ra bản chất, trong khi câu sau chỉ nói lại một ý thường. Câu nghe sâu nhưng không chính xác hơn. Lưu ý rằng gỡ xong bộ ba và đối lập giả chưa có nghĩa là hết châm ngôn, nên phải soát cả bản sửa.
+- **Trước:** Câu hỏi hay đáng giá hơn câu trả lời hay. Biết thì rẻ, làm được mới đắt.
+- **Sau:** Giờ biết đặt câu hỏi có ích hơn thuộc lòng câu trả lời, vì câu trả lời tra là ra, còn người làm được việc thì ít.
+
+### 30. Nhãn báo giọng và dấu hai chấm dọn đường
+
+- **Soi:** Nói thật nhé, Thẳng thắn mà nói, Sự thật là, Nói gọn lại là, Lý do rất đơn giản:, Kết quả:, Bí quyết:, Điều kiện:, Bạn không đọc nhầm đâu, Đúng vậy, Lưu ý quan trọng
+- **Vì sao:** Đây là một màn diễn gồm tự hỏi, ngừng kịch tính, giả vờ thẳng thắn rồi lật bài. Những chữ này dùng bình thường trong câu thì không sao; chỉ khi tách riêng làm câu mồi thì mới là dấu hiệu. Dấu hai chấm đặt sau một cụm ngắn cũng dựng sân khấu theo cách tương tự, nên viết lại thành câu có chủ ngữ và vị ngữ.
+- **Trước:** Điều kiện: chỉ Mac, gói Pro ngoài EEA, Anh, Thụy Sĩ hoặc Business Premium; Free, Go, Plus không có.
+- **Sau:** Skydive chỉ có trên Mac, cho gói Pro ở ngoài EEA, Anh, Thụy Sĩ hoặc gói Business Premium; gói Free, Go, Plus không có. (Cặp câu thật trong bài Facebook về Skydive đăng ngày 15/12/2026.)
+
+### 31. Viết theo thay đổi
+
+- **Soi:** được thêm vào để thay thế, so với bản cũ, lần cập nhật này, trước đây... nay đã, cách cũ có vấn đề nên
+- **Vì sao:** Tài liệu và chú thích mã kể "lần này đã đổi gì" thay vì nói "bây giờ nó là gì". Changelog và hướng dẫn nâng cấp vốn mang góc nhìn phiên bản nên được miễn. Lời kể "trước đây... giờ không còn..." chỉ giữ khi chính sự thay đổi là tin.
+- **Trước:** Hàm này được thêm vào để thay thế cách cũ là duyệt qua toàn bộ danh sách.
+- **Sau:** Hàm này tìm phần tử mà không phải duyệt qua toàn bộ danh sách.
+
+### 32. Kể quá trình suy nghĩ và tự biện hộ
+
+- **Soi:** Tôi muốn dừng lại ở chỗ này một chút, đo ra thế này, tôi suy ra, Đọc kỹ thì, Sau khi tìm hiểu, mình thấy, Nên tôi đọc kết quả này theo hai chiều, trước hết ta hãy, điều này đúng vì; một mục "giới hạn và nguồn" viết cho người duyệt hơn là cho người đọc
+- **Vì sao:** Mô hình kể lại nó đã nghĩ, đã đọc, đã đo thế nào rồi mới tới kết luận, trong khi người đọc chỉ cần điều đang đúng. Phép thử: người đọc chỉ có bài trong tay và không biết người viết đã sửa mấy lần, họ có hiểu và kiểm được câu này không? Giới hạn thật của nguồn thì gộp thành một câu đặt cạnh số liệu.
+- **Trước:** Máy ảo của tôi đã chạy liền hơn 4 ngày, đo ra thế này. Mỗi máy ảo giữ khoảng 8 GB RAM.
+- **Sau:** Máy ảo của tôi đã chạy liền hơn 4 ngày, mỗi máy ảo giữ khoảng 8 GB RAM. (Cặp câu thật trong một bài Facebook đăng ngày 09/12/2026.)
+
+### 33. Câu hỏi tu từ tự trả lời
+
+- **Soi:** Vậy X là gì?, Kết quả thì sao?, Bài học ở đây là gì?, Vì sao lại như vậy?, Bạn đã bao giờ tự hỏi, Bạn có biết rằng; câu hỏi mở bài hay mở đoạn mà chính câu sau trả lời ngay
+- **Vì sao:** Đây là câu hỏi gây tò mò giả: người đọc chưa kịp nghĩ thì bài đã trả lời. Cứ nói thẳng điều cần nói. Mục hỏi đáp, bài phỏng vấn thật và câu hỏi thật gửi người nhận thì giữ. Câu mở đầu của video có quy ước riêng của từng kênh nên không tính vào mẫu này.
+- **Trước:** Vậy lãi kép là gì? Nghe có vẻ phức tạp, nhưng thật ra rất đơn giản. Lãi kép là tiền lãi của kỳ trước được cộng vào gốc để tính lãi cho kỳ sau.
+- **Sau:** Lãi kép là tiền lãi của kỳ trước được cộng vào gốc để tính lãi cho kỳ sau.
+
+### 34. Giải nghĩa chen ngang và định nghĩa kiểu từ điển
+
+- **Soi:** cụm giải nghĩa chen giữa chủ ngữ và vị ngữ ("Lệnh ps, một cách xem..., chỉ báo..."); câu định nghĩa đứng riêng giữa bài ("Token là đơn vị văn bản AI xử lý."); giải thích điều ai cũng biết ("AI (trí tuệ nhân tạo)"); "Nói cách khác", "Điều này có nghĩa là" để nhắc lại câu trước
+- **Vì sao:** Câu bị nặng và mang giọng thuyết minh. Giải thích một thuật ngữ khó một lần là đủ, đặt ở đúng chỗ cần, bằng một câu có chủ ngữ và vị ngữ rõ ràng. Nhiều câu định nghĩa trong một bài, hay giải thích lại điều người đọc đã biết, là dấu hiệu của văn AI.
+- **Trước:** Lệnh ps, một cách xem app nào tốn bộ nhớ trong Terminal, chỉ báo khoảng 939 MB nên dễ tưởng nhẹ.
+- **Sau:** Trong Terminal có lệnh ps để xem app nào tốn bộ nhớ, nhưng lệnh này chỉ báo máy ảo dùng khoảng 939 MB nên dễ tưởng nhẹ. (Cặp câu thật trong một bài Facebook đăng ngày 09/12/2026.)
+
+## Bốn. Mẫu dấu câu và trình bày
+
+### 35. Gạch ngang dài
+
+- **Soi:** ký tự gạch ngang dài (U+2014) và các biến thể U+2015, U+2E3A; gạch vừa (U+2013) dùng để ngắt câu; chuỗi " -- " nối hai vế câu
+- **Vì sao:** Bản tiếng Trung chỉ chặn gạch ngang khi bị lạm dụng, vì trong tiếng Trung đó là dấu câu chuẩn. Bản tiếng Việt thì không dùng gạch ngang dài trong văn xuôi: người Việt hiếm khi chèn ý giữa câu bằng gạch dài, nên đây là dấu vết văn AI dễ thấy nhất trong bài tiếng Việt. Thay bằng dấu phẩy, dấu chấm, ngoặc đơn, hoặc viết lại câu, nhưng đừng thay bằng dấu hai chấm lật bài (mẫu 30). Ngoại lệ gồm gạch đầu dòng lời thoại trong văn chương, khoảng số (viết bằng gạch nối thường, như 2025-2026) và cờ dòng lệnh trong tài liệu kỹ thuật.
+- **Trước:** Chính sách mới — công bố bất ngờ vào tối thứ Sáu — khiến hàng nghìn tài xế công nghệ phải đổi ca.
+- **Sau:** Chính sách mới được công bố bất ngờ vào tối thứ Sáu, khiến hàng nghìn tài xế công nghệ phải đổi ca.
+
+### 36. Ngoặc kép rào đón
+
+- **Soi:** ngoặc kép bọc quanh từ thường ("cố gắng", "đam mê", "đồng hành"); từ năm chỗ ngoặc kép trở lên trong một đoạn; trộn ngoặc kép cong với ngoặc kép thẳng
+- **Vì sao:** Người viết đặt ngoặc kép có lý do: để trích dẫn, để đánh dấu tên riêng hoặc để mỉa mai. Mô hình thì rải ngoặc kép theo mật độ để giữ khoảng cách với chính chữ mình dùng.
+- **Trước:** Công ty luôn "lắng nghe" khách hàng và "đồng hành" cùng đối tác trên con đường "phát triển".
+- **Sau:** Công ty lắng nghe khách hàng và cùng phát triển với đối tác.
+
+### 37. In đậm tràn lan và gạch đầu dòng gắn nhãn
+
+- **Soi:** in đậm hai ba cụm trong mỗi đoạn (kể cả năm và phần trăm); danh sách theo khuôn "nhãn in đậm, dấu hai chấm, câu nhắc lại nhãn" từ ba mục trở lên
+- **Vì sao:** Văn bản dựa vào định dạng chứ không dựa vào câu chữ để làm nổi ý. Phép thử: bỏ phần trước dấu hai chấm mà câu sau vẫn đủ nghĩa thì nhãn đó thừa. Tài liệu kỹ thuật, bảng thông số và mục hỏi đáp dùng nhãn in đậm làm khóa tra cứu thì giữ, miễn là câu sau không lặp chữ của nhãn.
+- **Trước:** Ba gạch đầu dòng: "Giao diện: Giao diện mới giúp trải nghiệm người dùng tốt hơn.", "Hiệu năng: Hiệu năng được cải thiện nhờ tối ưu thuật toán.", "Bảo mật: Bảo mật được tăng cường." (mỗi nhãn đều in đậm)
+- **Sau:** Bản cập nhật đổi giao diện, tối ưu thuật toán cho chạy nhanh hơn và tăng cường bảo mật.
+
+### 38. Emoji trang trí
+
+- **Soi:** 🚀 💡 ✅ ✨ 👉 đặt ở đầu tiêu đề hay đầu mỗi gạch đầu dòng, mỗi dòng một cái ở vị trí cố định; mũi tên → dùng để trang trí
+- **Vì sao:** Emoji đặt đều đặn là đồ trang trí chứ không phải cảm xúc. Người thật dùng emoji lẻ tẻ và tùy hứng. Cặp ❌ và ✅ dùng để so bản trước với bản sau là cách dùng có chức năng, nên giữ được.
+- **Trước:** 🚀 Giai đoạn ra mắt: sản phẩm lên kệ vào quý 3. 💡 Điểm mấu chốt: người dùng chuộng thiết kế tối giản.
+- **Sau:** Sản phẩm lên kệ vào quý 3. Người dùng chuộng thiết kế tối giản.
+
+### 39. Dấu câu và chính tả theo thói tiếng Anh
+
+- **Soi:** dấu phẩy trước "và" trong danh sách ("A, B, và C"); dấu phẩy ngăn hàng nghìn theo kiểu Anh (75,000) lẫn với kiểu Việt (150.000); số thập phân dùng dấu chấm (12.5%); trộn hai kiểu bỏ dấu ("hòa" và "hoà", "thủy" và "thuỷ"); trộn "kỹ" với "kĩ"
+- **Vì sao:** Chữ Quốc ngữ không có chuyện chữ toàn độ rộng và bán độ rộng như tiếng Trung, nhưng có một lỗi họ hàng: văn bản ghép từ nhiều nguồn, hoặc dịch từ tiếng Anh, mang theo thói quen dấu câu và cách viết số của tiếng Anh, rồi bất nhất ngay trong một bài. Chọn một cách viết rồi giữ nó cho cả bài. Bản gốc đã nhất quán theo cách nào thì giữ cách đó.
+- **Trước:** Vé người lớn giá 150.000 đồng, vé trẻ em 75,000 đồng, vé nhóm giảm 12.5%. Gói vé gồm vào cổng, xe điện, và bữa trưa. Khu vui chơi hoà nhập nằm cạnh khu thủy cung.
+- **Sau:** Vé người lớn giá 150.000 đồng, vé trẻ em 75.000 đồng, vé nhóm giảm 12,5%. Gói vé gồm vào cổng, xe điện và bữa trưa. Khu vui chơi hòa nhập nằm cạnh khu thủy cung.
+
+## Năm. Mẫu rác hội thoại
+
+### 40. Rác chatbot còn sót
+
+- **Soi:** Chắc chắn rồi!, Dạ vâng, dưới đây là..., Dưới đây là bản ... mà bạn yêu cầu, Hy vọng thông tin này hữu ích, Nếu bạn muốn mình chỉnh thêm..., Nếu cần, cứ nhắn mình nhé, Mình có thể giúp gì thêm không?
+- **Vì sao:** Câu trả lời trong khung chat bị dán thẳng thành bài, còn nguyên câu mở và câu đuôi của trợ lý. Cách sửa là xóa cả câu. Lời chào và lời kết thư bình thường giữa người với người ("Kính gửi", "Trân trọng", "Có gì anh nhắn em nhé") thì giữ.
+- **Trước:** Chắc chắn rồi! Dưới đây là thông báo lịch cúp điện mà bạn yêu cầu. Khu phố 3 cúp điện từ 8 giờ đến 15 giờ ngày 20/12 để thay trạm biến áp. Hy vọng thông tin này hữu ích với bạn!
+- **Sau:** Khu phố 3 cúp điện từ 8 giờ đến 15 giờ ngày 20/12 để thay trạm biến áp.
+
+### 41. Nói về giới hạn kiến thức rồi tự đoán
+
+- **Soi:** Tính đến thời điểm cập nhật dữ liệu, Theo hiểu biết của tôi đến năm..., Hiện chưa có nhiều thông tin công khai về, nhiều khả năng, có vẻ là người kín tiếng, ít xuất hiện trước công chúng, có lẽ xuất thân từ
+- **Vì sao:** Đây là hai lỗi hay đi đôi. Một là câu miễn trừ về mốc dữ liệu của mô hình còn sót lại. Hai là thừa nhận không có nguồn, rồi ngay câu sau tự đoán một lý lịch nghe hợp lý ("người kín tiếng", "nhiều khả năng xuất thân từ gia đình trung lưu"). Cách sửa là nói rõ điều gì chưa biết, hoặc xóa cả câu. Đừng để phỏng đoán khoác áo dữ kiện.
+- **Trước:** Hiện chưa có nhiều thông tin công khai về thời niên thiếu của bà, điều này cho thấy bà là người kín tiếng. Nhiều khả năng bà lớn lên trong một gia đình trung lưu.
+- **Sau:** Tài liệu hiện có không ghi gì về thời niên thiếu của bà. (Cũng có thể bỏ cả đoạn.)
+
+### 42. Giọng nịnh
+
+- **Soi:** Đây là một câu hỏi rất hay, Bạn nói hoàn toàn chính xác, Nhận xét của bạn rất sắc sảo, Quan điểm này rất sâu sắc, Cảm ơn bạn rất nhiều vì đã chỉ ra
+- **Vì sao:** Giọng chiều lòng của trợ lý chat lọt vào bài. Xóa những câu này rồi vào thẳng nội dung.
+- **Trước:** Đây là một câu hỏi rất hay! Bạn nói hoàn toàn chính xác, đây quả là một chủ đề phức tạp. Yếu tố kinh tế mà bạn nêu ra vô cùng sâu sắc.
+- **Sau:** Yếu tố kinh tế mà bạn nêu đúng là có liên quan đến chủ đề này.
+
+### 43. Mời tương tác và hashtag khuôn mẫu
+
+- **Soi:** Bạn nghĩ sao?, Còn bạn thì sao?, Bạn đã từng gặp chuyện này chưa?, Hãy để lại bình luận bên dưới, Chia sẻ nếu thấy hữu ích, Đừng quên theo dõi trang để..., Đừng bỏ lỡ; dãy hashtag cuối bài (#Career #Leadership #BaiHoc)
+- **Vì sao:** Đây là câu hỏi tương tác vạn năng và lời xin like, xin share máy móc. Người thật muốn người đọc lên tiếng thì hỏi về một chuyện cụ thể trong bài. Câu hỏi về điều người đọc đã thấy, đã làm hay sắp chọn thì giữ. Hashtag do kênh hay chiến dịch bắt buộc thì cũng giữ.
+- **Trước:** Trên đây là 5 cách quản lý thời gian, hy vọng hữu ích với bạn. Còn bạn, bạn quản lý thời gian như thế nào? Hãy để lại bình luận bên dưới nhé! #QuanLyThoiGian #PhatTrienBanThan #Career
+- **Sau:** (Bỏ câu "hy vọng hữu ích", câu hỏi vạn năng và dãy hashtag; bài dừng ở cách thứ năm. Muốn mời người đọc lên tiếng thì hỏi về một việc cụ thể có trong bài.)
+
+### 44. Ba phải, không chọn
+
+- **Soi:** mỗi cách đều có ưu và nhược điểm riêng, tùy thuộc vào nhiều yếu tố, tùy từng trường hợp, mỗi người một ý, thời gian sẽ trả lời, không có câu trả lời đúng hay sai, Một mặt... mặt khác...
+- **Vì sao:** Không chịu chọn là chiến lược an toàn mặc định của mô hình, và sự cân bằng giả đọc lên là biết máy viết. Trong bài quan điểm, nên chọn một bên và đưa lý do. Nếu chuyện thật sự có hai đường thì nêu điều kiện cụ thể để chọn từng đường. Văn bách khoa vốn không bày tỏ quan điểm nên không áp mẫu này.
+- **Trước:** Thư viện A nhanh hơn nhưng tài liệu ít, thư viện B chậm hơn nhưng cộng đồng đông. Mỗi lựa chọn đều có ưu và nhược điểm riêng, tùy thuộc vào nhiều yếu tố.
+- **Sau:** Cần tốc độ thì chọn thư viện A, nhưng phải chịu cảnh tài liệu ít. Cần chỗ hỏi han thì chọn thư viện B, chậm hơn nhưng cộng đồng đông.
+
+## Cách nhận diện
+
+### Đừng sửa nhầm
+
+Người thật cũng có thể dính nhiều mẫu ở trên. Trước khi sửa, hãy chắc rằng bạn không đang sửa một câu tiếng Việt bình thường:
+
+- **Lời lẽ chuẩn của công văn, thông cáo báo chí, luận văn.** Các chữ "tiến hành", "thực hiện", "nhằm", "căn cứ" và mục Kết luận theo thể thức là quy ước của những thể loại này, nên đừng coi chúng là bằng chứng văn AI. Thể loại đứng trên danh sách từ.
+- **Thành ngữ, tục ngữ, từ láy.** Đó là chất liệu bình thường của tiếng Việt. Chỉ mật độ dày và đối ngẫu gượng mới là dấu hiệu (mẫu 12, 22).
+- **Lời thoại có gạch đầu dòng trong văn chương.** Đây là quy ước trình bày, không vi phạm mẫu 35.
+- **Từ nối lẻ.** Một chữ "tuy nhiên" hay một chữ "ngoài ra" không phải dấu hiệu; từ ba chữ trở lên trong một đoạn ngắn mới đáng xét (mẫu 10).
+- **Câu không chủ ngữ.** "Không cần sửa tệp cấu hình" là câu tiếng Việt chuẩn, vì tiếng Việt vốn hay lược chủ ngữ.
+- **Tiếng Anh trong tài liệu nội bộ của dân kỹ thuật.** Các chữ như deploy, commit hay PR là cách nói quen của người trong nghề, đừng dịch sạch.
+- **Phương ngữ và tiểu từ vùng miền** ("nghen", "hông", "mô", "răng"). Đó là giọng người viết, cần giữ nguyên.
+- **Văn đã qua biên tập kỹ.** Văn của người viết chuyên nghiệp vốn đúng ngữ pháp và nhất quán.
+- **Trích dẫn và tên riêng.** Lời trích, tiêu đề, tên riêng và những chữ đang được đem ra bàn (chứ không phải đang được dùng) thì giữ nguyên.
+
+Khi không chắc, nhìn cả cụm thay vì một dấu hiệu lẻ. Một chữ "hành trình" chưa nói lên điều gì. Nhưng một chữ "hành trình", một bộ ba khẩu hiệu, một câu "không chỉ... mà còn" và một đoạn kết "Tóm lại" đứng cùng nhau thì gần như chắc chắn là văn máy.
+
+### Dấu hiệu của người thật (nên giữ)
+
+Khi gặp những dấu hiệu sau, nên nghiêng về phía không sửa, vì sửa quá tay sẽ xóa mất chất người:
+
+- **Chi tiết cụ thể, hiếm, khó bịa,** như một địa chỉ thật, một câu nói lạ tai hay "cái tiệm sửa xe cạnh nhà bà ngoại". Mô hình mài tròn chi tiết, còn người thật thì giữ chúng.
+- **Mâu thuẫn và chỗ chưa nghĩ thông,** kiểu "Tôi thấy được, mà không nói được là kẹt ở đâu." Mô hình mặc định đưa ra kết luận gọn gàng.
+- **Tiếng lóng có dấu thời gian, phương ngữ, chữ của một nhóm người,** những thứ định vị được năm tháng và cộng đồng của người viết.
+- **Khẩu ngữ, tiểu từ và chữ thái độ** như "hóa ra", "chứ bộ", "thôi kệ", "cũng được".
+- **Câu dài câu ngắn xen nhau,** có đoạn chỉ một câu, có câu dài vòng vèo.
+- **Tự ngắt lời thật,** như "(viết tới đây tôi phân vân, rồi vẫn giữ cách nói cũ)".
+- **Văn bản viết trước ngày 30/11/2022,** tức trước khi ChatGPT ra mắt, nên gần như chắc chắn không phải do mô hình ngôn ngữ viết.
+
+### Chống sửa quá tay (giả giọng người cũng là văn AI)
+
+Tự soát bản sửa theo danh sách sau:
+
+- **Đừng bịa trải nghiệm ngôi thứ nhất.** Biến một văn bản trung tính thành "hồi đó tôi..." là hư cấu và vi phạm quy tắc 3. Đây là lỗi nặng nhất.
+- **Đừng gò mọi bài về cùng một giọng khẩu ngữ giả.** Bài nào cũng "nói thẳng", "xịn sò", "chuẩn bài" thì bản thân giọng đó đã thành khuôn. Mức khẩu ngữ phải khớp với ngữ vực của bản gốc và giọng tác giả.
+- **Đừng cố tình gõ sai chính tả, chèn ký tự ẩn hay tráo ký tự giống nhau để lừa máy dò,** và đừng hứa bài sẽ qua được GPTZero hay Turnitin. Sự không hoàn hảo cố tình còn khó coi hơn văn AI.
+- **Đừng đổi từ đồng nghĩa để né lặp,** vì đó chính là một dấu hiệu chứ không phải thuốc chữa (mẫu 14).
+- **Gỡ khuôn xong, đừng để sót tật.** Sau khi bỏ "thứ nhất, thứ hai, thứ ba", hãy kiểm xem bản sửa còn dày châm ngôn (mẫu 29) hay đối lập giả (mẫu 11) không.
+- **Cắt gọn nhưng đừng thành câu cụt.** Mỗi câu sau khi cắt vẫn phải đủ chủ ngữ, vị ngữ và những hư từ cần thiết (mẫu 23).
+- **Đừng làm yếu hay làm mạnh mức chắc chắn.** "Vẫn phải hỏi" mà thành "sau đó hỏi" là mất một mệnh đề; "có thể" mà thành "chắc chắn" là thêm dữ kiện.
+- **Đoạn căng thẳng hay đoạn hành động vốn nên dùng câu ngắn,** đừng nhồi câu dài vào chỉ để đổi nhịp.
+- **Đổi khuôn giữa các bài.** Nếu sửa nhiều bài của cùng một kênh, đừng để bài nào cũng mở bằng "Giả sử..." hay cũng kết bằng một khuôn câu hỏi giống nhau.
+
+## Cách gọi
+
+**Dán văn bản (mặc định).** Người dùng dán văn bản vào cuộc trò chuyện. Chạy đủ quy trình và trả về bản nháp, các điểm tự soát và bản cuối.
+
+**Sửa tệp.** Người dùng chỉ vào một tệp. Đọc tệp, chạy vòng nháp, tự soát và bản cuối ở bên trong, rồi ghi bản cuối đè lên tệp. Chỉ sửa phần văn xuôi; khối mã, frontmatter, dữ liệu và đích của đường link thì giữ nguyên. Trong cuộc trò chuyện chỉ báo một bản tóm tắt ngắn những gì đã sửa, không dán lại toàn văn.
+
+**Nhúng vào việc khác.** Một tác vụ hay một agent khác dùng skill này như một bước trong quy trình lớn hơn, chẳng hạn khi sửa mô tả PR, commit message hay tài liệu. Chạy vòng sửa ở bên trong và chỉ trả về văn bản cuối, không kèm bản nháp, danh sách tự soát hay bản tóm tắt.
+
+## Quy trình
+
+1. Đọc hết bản gốc và đánh dấu những mẫu đã gặp.
+2. Lập danh sách mệnh đề của từng đoạn sẽ sửa (quy tắc 2).
+3. Viết **bản nháp**. Kiểm xem câu đọc lên có trôi không, độ dài câu có lên xuống không, có dùng "là", "có" một cách giản dị không, và ngữ vực có khớp với bản gốc không.
+4. Tự hỏi bốn câu và trả lời ngắn: **"Đoạn nào còn lộ văn AI?"**, **"Bản sửa có dữ kiện, tên người, con số hay trải nghiệm nào bản gốc không có không?"**, **"Có mệnh đề nào bị mất, hay mức chắc chắn nào bị đổi không?"** và **"Có rơi vào danh sách chống sửa quá tay không?"** Hơi người bịa ra còn tệ hơn văn AI.
+5. Sửa thành **bản cuối** để xử lý những gì vừa tìm thấy, rồi so lại danh sách mệnh đề trước và sau.
+6. Kiểm lần cuối bằng cách **đọc thành tiếng**. Nghe như một người bình thường viết cho người đọc thì đạt; nghe như thông cáo, như giáo trình hay như lời bình video truyền cảm hứng thì làm lại.
+
+Nếu có công cụ quét mẫu văn AI tiếng Việt, có thể chạy nó như một lưới an toàn. Điểm số của công cụ không thay được việc đọc, và đừng bẻ câu chỉ để kéo điểm về 0.
+
+Khi dán văn bản, trả về bản nháp, các điểm tự soát và bản cuối (có thể kèm tóm tắt ngắn những chỗ đã sửa). Khi sửa tệp hay nhúng vào việc khác, trả về theo mục "Cách gọi".
+
+## Tham khảo
+
+- Bản tiếng Trung: [jiji262/humanizer-chinese](https://github.com/jiji262/humanizer-chinese). Bản gốc tiếng Anh: [blader/humanizer](https://github.com/blader/humanizer), dựa trên [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
+- Các skill tiếng Việt theo giấy phép MIT dùng để đối chiếu cách phân loại: [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi), [vn-humanize](https://github.com/andyluu98/vn-humanize), [vietnamizer](https://github.com/finolabs/vietnamizer), [humanizer-vietnam](https://github.com/elderblack/humanizer-vietnam), và bộ danh mục 77 mẫu hợp nhất từ bốn kho này.
+- Ví dụ thật lấy từ một lần chấm 25 bài đã đăng (Facebook cá nhân, Substack ThuongTin.Com, kênh video Thân Tâm Tuệ) vào ngày 18/12/2026. Bảng đối chiếu đầy đủ và danh sách mệnh đề của từng ví dụ nằm trong thư mục `docs/` của kho mã.
+
+Điều cốt lõi: mô hình ngôn ngữ đoán chữ tiếp theo có xác suất cao nhất, nên câu chữ của nó tự trôi về cách nói an toàn nhất, hợp với nhiều chỗ nhất. Vì thế, xóa từ sáo mới là bước đầu. Việc chính của người gỡ văn AI là đem trả lại cho bài những chi tiết, lập trường và nhịp điệu chỉ bài đó mới có.
