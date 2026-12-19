@@ -148,8 +148,8 @@ Quy ước: các mệnh đề của bản trước được đánh số (1), (2)
 - Bỏ: (3) nói lại (1) và (2).
 
 **Mẫu 29. Châm ngôn rỗng**
-- Trước: (1) Câu hỏi hay có giá trị hơn câu trả lời hay. (2) Biết thì dễ có được. (3) Làm được mới hiếm.
-- Sau: giữ (1) thành "đặt được câu hỏi đúng thì có ích hơn biết sẵn câu trả lời hay"; gộp (2) và (3) thành "người làm được việc thì hiếm hơn người chỉ biết".
+- Trước: (1) Câu hỏi hay có giá trị hơn câu trả lời hay. (2) Chỉ biết thì ít giá trị. (3) Làm được việc mới có giá trị.
+- Sau: giữ (1) thành "đặt được câu hỏi đúng thì có ích hơn biết sẵn câu trả lời hay"; gộp (2) và (3) thành "làm được việc thì có giá trị hơn chỉ biết", giữ đúng phép so sánh giá trị và không đổi thành chuyện ai hiếm hơn ai.
 - Bỏ: chỉ bỏ hình thức câu đối và chữ "rẻ, đắt" dùng theo nghĩa bóng. Bản sau không thêm lý do nào; ghi chú trong ví dụ dặn chỉ thêm lý do nếu bản gốc có.
 
 **Mẫu 30. Dấu hai chấm dọn đường** (câu thật)

@@ -254,7 +254,7 @@ Mẫu giọng được ưu tiên hơn các quy tắc phong cách trong skill nà
 - **Soi:** Suy cho cùng, X là Y của Z; X là tấm gương, mạch máu hay ngôn ngữ của Y; Điểm cuối của X là Y; Câu hỏi hay đáng giá hơn câu trả lời hay; Vấn đề thật sự nằm ở; Bản chất của X là; câu "chưa chắc" tách riêng làm câu chốt ("Quán đông chưa chắc là quán sắp đông thêm.")
 - **Vì sao:** Mô hình gói một nhận định bình thường thành câu đáng chia sẻ, hoặc làm như vừa vén màn chỉ ra bản chất, trong khi câu sau chỉ nói lại một ý thường. Câu nghe sâu nhưng không chính xác hơn. Lưu ý rằng gỡ xong bộ ba và đối lập giả chưa có nghĩa là hết châm ngôn, nên phải soát cả bản sửa.
 - **Trước:** Câu hỏi hay đáng giá hơn câu trả lời hay. Biết thì rẻ, làm được mới đắt.
-- **Sau:** Đặt được câu hỏi đúng thì có ích hơn biết sẵn câu trả lời hay, và người làm được việc thì hiếm hơn người chỉ biết. (Nếu bản gốc có lý do, chẳng hạn câu trả lời giờ tra là ra, thì viết lý do đó vào; không có thì đừng tự thêm.)
+- **Sau:** Đặt được câu hỏi đúng thì có ích hơn biết sẵn câu trả lời hay, và làm được việc thì có giá trị hơn chỉ biết. (Nếu bản gốc có lý do, chẳng hạn câu trả lời giờ tra là ra, thì viết lý do đó vào; không có thì đừng tự thêm.)
 
 ### 30. Nhãn báo giọng và dấu hai chấm dọn đường
 
